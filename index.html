@@ -6,917 +6,143 @@
   <title>My Pace｜個人彈性計畫管理</title>
   <style>
     :root {
-      --bg-paper: #F7F5F0;
-      --bg-card: #FFFFFF;
-      --bg-pool: #F0EDE6;
-      --bg-muted: #EFECE6;
-      --sage-primary: #6B8E78;
-      --sage-dark: #4F6F5B;
-      --sage-light: #E4ECE7;
-      --sage-soft: #EEF4F0;
-      --text-main: #2F3632;
-      --text-sub: #66706A;
-      --text-light: #939D97;
-      --border-color: #E2DDD3;
-      --warn-amber: #D99B4E;
-      --warn-bg: #FDF6EC;
-      --danger-rose: #C86D6D;
-      --danger-bg: #FBEFEF;
-      --info-blue: #65889C;
-      --info-bg: #EDF3F6;
-      --event-plum: #7E6B8F;
-      --event-bg: #F3EFF7;
-      --shadow-sm: 0 2px 8px rgba(47, 54, 50, 0.04);
-      --shadow-md: 0 6px 18px rgba(47, 54, 50, 0.08);
-      --radius-md: 12px;
+      --bg-paper: #F7F5F0; --bg-card: #FFFFFF; --bg-pool: #F0EDE6; --bg-muted: #EFECE6;
+      --sage-primary: #6B8E78; --sage-dark: #4F6F5B; --sage-soft: #EEF4F0;
+      --text-main: #2F3632; --text-sub: #66706A; --text-light: #939D97;
+      --border-color: #E2DDD3; --warn-amber: #D99B4E; --warn-bg: #FDF6EC;
+      --danger-rose: #C86D6D; --danger-bg: #FBEFEF; --info-blue: #65889C; --info-bg: #EDF3F6;
+      --event-plum: #7E6B8F; --event-bg: #F3EFF7;
+      --shadow-sm: 0 2px 8px rgba(47,54,50,0.04); --shadow-md: 0 6px 18px rgba(47,54,50,0.08);
       --radius-lg: 16px;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background-color: var(--bg-paper);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: 76px;
-    }
-
-    /* Header & Navigation */
-    header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 12px 16px;
-    }
-
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--sage-primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin: 0;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-sub);
-      display: block;
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 6px;
-      background: var(--bg-muted);
-      padding: 4px;
-      border-radius: 12px;
-    }
-
-    .nav-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      padding: 7px 14px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .nav-tab.active {
-      background: var(--bg-card);
-      color: var(--sage-dark);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Buttons */
-    .btn {
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-main);
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s;
-    }
-
-    .btn:hover {
-      border-color: var(--sage-primary);
-      background: var(--sage-soft);
-    }
-
-    .btn-primary {
-      background: var(--sage-primary);
-      color: #fff;
-      border-color: var(--sage-primary);
-    }
-
-    .btn-primary:hover {
-      background: var(--sage-dark);
-      border-color: var(--sage-dark);
-      color: #fff;
-    }
-
-    .btn-event {
-      background: var(--event-bg);
-      color: var(--event-plum);
-      border-color: #DCD2E6;
-    }
-
-    .btn-event:hover {
-      background: #E8E0F0;
-      border-color: var(--event-plum);
-    }
-
-    .btn-sm {
-      padding: 4px 8px;
-      font-size: 12px;
-      border-radius: 7px;
-    }
-
-    .btn-ghost {
-      border-color: transparent;
-      background: transparent;
-      color: var(--text-sub);
-    }
-
-    .btn-ghost:hover {
-      background: var(--bg-muted);
-      color: var(--text-main);
-    }
-
-    .btn-danger {
-      color: var(--danger-rose);
-      border-color: #EBC8C8;
-      background: var(--danger-bg);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1180px;
-      margin: 18px auto;
-      padding: 0 16px;
-    }
-
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    /* Toolbar */
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-      background: var(--bg-card);
-      padding: 12px 16px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .week-nav {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .week-label {
-      font-size: 16px;
-      font-weight: 700;
-      min-width: 175px;
-      text-align: center;
-    }
-
-    .summary-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: var(--sage-soft);
-      color: var(--sage-dark);
-      font-weight: 600;
-    }
-
-    .pill-warn {
-      background: var(--warn-bg);
-      color: #A66E24;
-    }
-
-    /* 2x4 Planner Grid (A-style Two-Column Journal) */
-    .week-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg-paper); color: var(--text-main); line-height: 1.5; padding-bottom: 76px; }
+    header { background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; padding: 12px 16px; }
+    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 10px; background: var(--sage-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
+    .brand-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .brand-sub { font-size: 12px; color: var(--text-sub); display: block; }
+    .nav-tabs { display: flex; gap: 6px; background: var(--bg-muted); padding: 4px; border-radius: 12px; }
+    .nav-tab { border: none; background: transparent; color: var(--text-sub); padding: 7px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .nav-tab.active { background: var(--bg-card); color: var(--sage-dark); box-shadow: var(--shadow-sm); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn { border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; }
+    .btn:hover { border-color: var(--sage-primary); background: var(--sage-soft); }
+    .btn-primary { background: var(--sage-primary); color: #fff; border-color: var(--sage-primary); }
+    .btn-primary:hover { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; }
+    .btn-event { background: var(--event-bg); color: var(--event-plum); border-color: #DCD2E6; }
+    .btn-event:hover { background: #E8E0F0; border-color: var(--event-plum); }
+    .btn-sm { padding: 4px 8px; font-size: 12px; border-radius: 7px; }
+    .btn-ghost { border-color: transparent; background: transparent; color: var(--text-sub); }
+    .btn-ghost:hover { background: var(--bg-muted); color: var(--text-main); }
+    main { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; background: var(--bg-card); padding: 12px 16px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
+    .week-nav { display: flex; align-items: center; gap: 10px; }
+    .week-label { font-size: 16px; font-weight: 700; min-width: 175px; text-align: center; }
+    .summary-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: var(--sage-soft); color: var(--sage-dark); font-weight: 600; }
+    .pill-warn { background: var(--warn-bg); color: #A66E24; }
+    .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (max-width: 720px) {
-      .week-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-tabs {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .nav-tab {
-        flex: 1;
-        text-align: center;
-        padding: 7px 6px;
-        font-size: 13px;
-      }
-    }
-
-    .day-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      min-height: 215px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-    }
-
-    .day-card.today {
-      border: 2px solid var(--sage-primary);
-      background: #FCFDFB;
-    }
-
-    .day-card.pool-card {
-      background: var(--bg-pool);
-      border-style: dashed;
-      border-width: 1.5px;
-    }
-
-    .day-card.drag-over {
-      border-color: var(--sage-primary);
-      background: var(--sage-soft);
-      box-shadow: var(--shadow-md);
-    }
-
-    .day-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .day-title-group {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .day-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .day-date {
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .today-badge {
-      font-size: 11px;
-      background: var(--sage-primary);
-      color: #fff;
-      padding: 1px 7px;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-
-    .exam-badge {
-      font-size: 11px;
-      background: var(--danger-bg);
-      color: var(--danger-rose);
-      border: 1px solid #EBC8C8;
-      padding: 1px 7px;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-
-    .day-events-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 6px;
-    }
-
-    .event-pill-mini {
-      font-size: 11px;
-      background: var(--event-bg);
-      color: var(--event-plum);
-      border: 1px solid #DCD2E6;
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .workload-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: var(--bg-muted);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--sage-primary);
-      border-radius: 99px;
-      transition: width 0.3s ease;
-    }
-
-    .progress-fill.warn {
-      background: var(--warn-amber);
-    }
-
-    .progress-fill.over {
-      background: var(--danger-rose);
-    }
-
-    .task-list {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-height: 80px;
-    }
-
-    .empty-hint {
-      text-align: center;
-      color: var(--text-light);
-      font-size: 12px;
-      padding: 22px 8px;
-      border-radius: 10px;
-      border: 1px dashed transparent;
-    }
-
-    /* Task Item Card */
-    .task-item {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--sage-primary);
-      border-radius: 10px;
-      padding: 9px 11px;
-      cursor: grab;
-      transition: transform 0.15s, box-shadow 0.15s;
-      position: relative;
-    }
-
-    .task-item:hover {
-      box-shadow: var(--shadow-sm);
-      background: #FFFFFF;
-    }
-
-    .task-item.completed {
-      opacity: 0.65;
-      border-left-color: #A8B5AD;
-      background: #F4F3EF;
-    }
-
-    .task-item.completed .task-title {
-      text-decoration: line-through;
-      color: var(--text-sub);
-    }
-
-    .task-item.blocked {
-      border-left-color: var(--warn-amber);
-      background: #FCF9F2;
-    }
-
-    .task-item.high-priority {
-      border-left-color: var(--danger-rose);
-    }
-
-    .task-item.event-card {
-      border-left-color: var(--event-plum);
-      background: #FAF8FC;
-      cursor: default;
-    }
-
-    .task-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .task-check {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--sage-primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .task-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .task-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
-    .task-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 5px;
-      align-items: center;
-    }
-
-    .tag {
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-sub);
-    }
-
-    .tag-cat {
-      background: var(--sage-soft);
-      color: var(--sage-dark);
-      border-color: #D2E1D8;
-    }
-
-    .tag-due {
-      background: var(--danger-bg);
-      color: var(--danger-rose);
-      border-color: #EBC8C8;
-    }
-
-    .tag-lock {
-      background: var(--info-bg);
-      color: var(--info-blue);
-      border-color: #CBDCE6;
-    }
-
-    .tag-dep {
-      background: var(--warn-bg);
-      color: #A66E24;
-      border-color: #EED8B8;
-    }
-
-    .tag-event {
-      background: var(--event-bg);
-      color: var(--event-plum);
-      border-color: #DCD2E6;
-    }
-
-    .task-mini-bar {
-      width: 100%;
-      height: 4px;
-      background: #E2DFD7;
-      border-radius: 4px;
-      margin-top: 6px;
-      overflow: hidden;
-    }
-
-    .task-mini-fill {
-      height: 100%;
-      background: var(--sage-primary);
-    }
-
-    .task-actions {
-      display: flex;
-      gap: 4px;
-      margin-top: 7px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border-color);
-      flex-wrap: wrap;
-    }
-
-    .icon-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 11.5px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover {
-      background: var(--sage-soft);
-      color: var(--sage-dark);
-    }
-
-    /* Calendar View */
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-
-    .cal-weekday {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-sub);
-      padding: 6px 0;
-    }
-
-    .cal-cell {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      min-height: 108px;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-
-    .cal-cell:hover {
-      border-color: var(--sage-primary);
-    }
-
-    .cal-cell.other-month {
-      opacity: 0.45;
-      background: var(--bg-muted);
-    }
-
-    .cal-cell.today {
-      border: 2px solid var(--sage-primary);
-    }
-
-    .cal-cell.review-period {
-      background: #FCF9F2;
-    }
-
-    .cal-cell.exam-day {
-      background: var(--danger-bg);
-      border-color: #E5B4B4;
-    }
-
-    .cal-date-num {
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .cal-chip {
-      font-size: 11px;
-      padding: 2px 5px;
-      border-radius: 5px;
-      background: var(--sage-soft);
-      color: var(--sage-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cal-chip.due {
-      background: var(--danger-bg);
-      color: var(--danger-rose);
-      font-weight: 600;
-    }
-
-    .cal-chip.event {
-      background: var(--event-bg);
-      color: var(--event-plum);
-      font-weight: 600;
-    }
-
-    .cal-chip.done {
-      text-decoration: line-through;
-      opacity: 0.6;
-    }
-
-    @media (max-width: 720px) {
-      .cal-cell {
-        min-height: 76px;
-        padding: 4px;
-      }
-      .cal-chip {
-        font-size: 10px;
-        padding: 1px 3px;
-      }
-    }
-
-    /* Today & Dynamic Reschedule View */
-    .today-layout {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 820px) {
-      .today-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .panel-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0 0 12px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .condition-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .cond-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-paper);
-      text-align: left;
-      cursor: pointer;
-      font-size: 13px;
-      transition: all 0.15s;
-    }
-
-    .cond-btn.active {
-      border-color: var(--sage-primary);
-      background: var(--sage-soft);
-      font-weight: 700;
-      color: var(--sage-dark);
-    }
-
-    .suggestion-card {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .suggestion-reason {
-      font-size: 12px;
-      color: var(--sage-dark);
-      background: var(--sage-soft);
-      padding: 4px 8px;
-      border-radius: 6px;
-      margin: 6px 0;
-      display: inline-block;
-    }
-
-    /* Goals & Exams View */
-    .goals-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 780px) {
-      .goals-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tier-box {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .tier-item {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    .tier-item.reached {
-      background: var(--sage-soft);
-      border-color: var(--sage-primary);
-      color: var(--sage-dark);
-      font-weight: 700;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(35, 42, 38, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    input, select, textarea {
-      padding: 8px 10px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #FDFDFB;
-      color: var(--text-main);
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--sage-primary);
-      background: #FFF;
-    }
-
-    /* Toast / Undo Banner */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #2F3632;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      display: none;
-      align-items: center;
-      gap: 12px;
-      box-shadow: var(--shadow-md);
-      z-index: 1200;
-      max-width: 92vw;
-    }
-
-    .toast.show {
-      display: flex;
-    }
-
-    .toast-undo {
-      background: var(--sage-primary);
-      color: #fff;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+      .week-grid { grid-template-columns: 1fr; }
+      .nav-tabs { width: 100%; justify-content: space-between; }
+      .nav-tab { flex: 1; text-align: center; padding: 7px 6px; font-size: 13px; }
+    }
+    .day-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 14px; min-height: 215px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+    .day-card.today { border: 2px solid var(--sage-primary); background: #FCFDFB; }
+    .day-card.pool-card { background: var(--bg-pool); border-style: dashed; border-width: 1.5px; }
+    .day-card.drag-over { border-color: var(--sage-primary); background: var(--sage-soft); box-shadow: var(--shadow-md); }
+    .day-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .day-title-group { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .day-name { font-size: 15px; font-weight: 700; }
+    .day-date { font-size: 12px; color: var(--text-sub); }
+    .today-badge { font-size: 11px; background: var(--sage-primary); color: #fff; padding: 1px 7px; border-radius: 10px; font-weight: 600; }
+    .exam-badge { font-size: 11px; background: var(--danger-bg); color: var(--danger-rose); border: 1px solid #EBC8C8; padding: 1px 7px; border-radius: 10px; font-weight: 600; }
+    .review-badge { font-size: 11px; background: var(--warn-bg); color: #9A6620; border: 1px solid #EED8B8; padding: 1px 7px; border-radius: 10px; font-weight: 600; }
+    .day-events-strip { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .event-pill-mini { font-size: 11px; background: var(--event-bg); color: var(--event-plum); border: 1px solid #DCD2E6; padding: 1px 7px; border-radius: 6px; font-weight: 600; }
+    .workload-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-sub); margin-bottom: 6px; }
+    .progress-track { width: 100%; height: 6px; background: var(--bg-muted); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+    .progress-fill { height: 100%; background: var(--sage-primary); border-radius: 99px; transition: width 0.3s ease; }
+    .progress-fill.warn { background: var(--warn-amber); }
+    .progress-fill.over { background: var(--danger-rose); }
+    .task-list { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 80px; }
+    .empty-hint { text-align: center; color: var(--text-light); font-size: 12px; padding: 22px 8px; }
+    .task-item { background: var(--bg-paper); border: 1px solid var(--border-color); border-left: 4px solid var(--sage-primary); border-radius: 10px; padding: 9px 11px; cursor: grab; transition: transform 0.15s, box-shadow 0.15s; }
+    .task-item:hover { box-shadow: var(--shadow-sm); background: #FFFFFF; }
+    .task-item.completed { opacity: 0.65; border-left-color: #A8B5AD; background: #F4F3EF; }
+    .task-item.completed .task-title { text-decoration: line-through; color: var(--text-sub); }
+    .task-item.blocked { border-left-color: var(--warn-amber); background: #FCF9F2; }
+    .task-item.high-priority { border-left-color: var(--danger-rose); }
+    .task-item.event-card { border-left-color: var(--event-plum); background: #FAF8FC; cursor: default; }
+    .task-item.exam-card-detail { border-left-color: var(--danger-rose); background: #FFF8F8; cursor: default; }
+    .task-top { display: flex; align-items: flex-start; gap: 8px; }
+    .task-check { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sage-primary); cursor: pointer; flex-shrink: 0; }
+    .task-main { flex: 1; min-width: 0; }
+    .task-title { font-size: 13.5px; font-weight: 600; word-break: break-word; }
+    .task-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; align-items: center; }
+    .tag { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-sub); }
+    .tag-cat { background: var(--sage-soft); color: var(--sage-dark); border-color: #D2E1D8; }
+    .tag-due { background: var(--danger-bg); color: var(--danger-rose); border-color: #EBC8C8; }
+    .tag-lock { background: var(--info-bg); color: var(--info-blue); border-color: #CBDCE6; }
+    .tag-dep { background: var(--warn-bg); color: #A66E24; border-color: #EED8B8; }
+    .tag-event { background: var(--event-bg); color: var(--event-plum); border-color: #DCD2E6; }
+    .task-mini-bar { width: 100%; height: 4px; background: #E2DFD7; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+    .task-mini-fill { height: 100%; background: var(--sage-primary); }
+    .task-actions { display: flex; gap: 4px; margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border-color); flex-wrap: wrap; }
+    .icon-btn { border: none; background: transparent; color: var(--text-sub); font-size: 11.5px; padding: 2px 6px; border-radius: 5px; cursor: pointer; }
+    .icon-btn:hover { background: var(--sage-soft); color: var(--sage-dark); }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-weekday { text-align: center; font-size: 12px; font-weight: 700; color: var(--text-sub); padding: 6px 0; }
+    .cal-cell { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; min-height: 112px; padding: 6px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; transition: border-color 0.15s; }
+    .cal-cell:hover { border-color: var(--sage-primary); }
+    .cal-cell.other-month { opacity: 0.45; background: var(--bg-muted); }
+    .cal-cell.today { border: 2px solid var(--sage-primary); }
+    .cal-cell.review-period { background: #FCF9F2; }
+    .cal-cell.exam-day { background: #FFF7F7; border-color: #E5B4B4; }
+    .cal-cell.exam-and-review { background: linear-gradient(135deg, #FCF9F2 45%, #FFF5F5 55%); border-color: #E5B4B4; }
+    .cal-date-num { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 2px; flex-wrap: wrap; }
+    .cal-chip { font-size: 11px; padding: 2px 5px; border-radius: 5px; background: var(--sage-soft); color: var(--sage-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-chip.exam { background: var(--danger-bg); color: var(--danger-rose); border: 1px solid #EBC8C8; font-weight: 700; }
+    .cal-chip.due { background: var(--danger-bg); color: var(--danger-rose); font-weight: 600; }
+    .cal-chip.event { background: var(--event-bg); color: var(--event-plum); font-weight: 600; }
+    .cal-chip.done { text-decoration: line-through; opacity: 0.6; }
+    @media (max-width: 720px) { .cal-cell { min-height: 78px; padding: 4px; } .cal-chip { font-size: 10px; padding: 1px 3px; } }
+    .today-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .today-layout { grid-template-columns: 1fr; } }
+    .panel-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm); }
+    .panel-title { font-size: 16px; font-weight: 700; margin: 0 0 12px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .condition-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .cond-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-paper); text-align: left; cursor: pointer; font-size: 13px; }
+    .cond-btn.active { border-color: var(--sage-primary); background: var(--sage-soft); font-weight: 700; color: var(--sage-dark); }
+    .suggestion-card { background: var(--bg-paper); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .suggestion-reason { font-size: 12px; color: var(--sage-dark); background: var(--sage-soft); padding: 4px 8px; border-radius: 6px; margin: 6px 0; display: inline-block; }
+    .goals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 780px) { .goals-grid { grid-template-columns: 1fr; } }
+    .tier-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .tier-item { background: var(--bg-paper); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px; text-align: center; font-size: 12px; }
+    .tier-item.reached { background: var(--sage-soft); border-color: var(--sage-primary); color: var(--sage-dark); font-weight: 700; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(35,42,38,0.45); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--bg-card); border-radius: var(--radius-lg); width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: var(--shadow-md); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+    .modal-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 12.5px; font-weight: 600; color: var(--text-sub); }
+    input, select, textarea { padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; font-family: inherit; background: #FDFDFB; color: var(--text-main); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sage-primary); background: #FFF; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2F3632; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13.5px; display: none; align-items: center; gap: 12px; box-shadow: var(--shadow-md); z-index: 1200; max-width: 92vw; }
+    .toast.show { display: flex; }
+    .toast-undo { background: var(--sage-primary); color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <div class="brand">
@@ -926,14 +152,12 @@
         <span class="brand-sub">長期有方向・週計畫有目標・每日有彈性</span>
       </div>
     </div>
-
     <nav class="nav-tabs" role="tablist">
       <button class="nav-tab active" data-view="week">週計畫</button>
       <button class="nav-tab" data-view="today">今日計畫</button>
       <button class="nav-tab" data-view="calendar">月曆</button>
       <button class="nav-tab" data-view="goals">目標與考試</button>
     </nav>
-
     <div class="header-actions">
       <button class="btn btn-sm" id="btnUndo" title="復原上一步">↩ 復原</button>
       <button class="btn btn-sm" id="btnSettings" title="工作量與備份設定">⚙ 設定 / 備份</button>
@@ -943,22 +167,19 @@
 </header>
 
 <main>
-  <!-- 1. 週計畫（首頁：A版雙欄手帳式 2x4） -->
   <section id="view-week" class="view-section active">
     <div class="toolbar">
       <div class="week-nav">
         <button class="btn btn-sm" id="prevWeek">◀ 上一週</button>
-        <div class="week-label" id="weekRangeLabel">2026/12/07 - 12/13</div>
+        <div class="week-label" id="weekRangeLabel"></div>
         <button class="btn btn-sm" id="nextWeek">下一週 ▶</button>
         <button class="btn btn-ghost btn-sm" id="thisWeek">回到本週</button>
       </div>
       <div class="summary-pills" id="weekSummaryPills"></div>
     </div>
-
     <div class="week-grid" id="weekGrid"></div>
   </section>
 
-  <!-- 2. 今日計畫與動態調整 -->
   <section id="view-today" class="view-section">
     <div class="today-layout">
       <div class="panel-card">
@@ -969,15 +190,11 @@
         <div id="todayWorkloadSummary" style="margin-bottom:12px;"></div>
         <div class="task-list" id="todayTaskList"></div>
       </div>
-
       <div class="panel-card" id="dynamicReschedulePanel">
-        <div class="panel-title">
-          <span>🧭 狀態感知與彈性重排助手</span>
-        </div>
+        <div class="panel-title"><span>🧭 狀態感知與彈性重排助手</span></div>
         <p style="font-size:13px; color:var(--text-sub); margin-top:0;">
           身體不適或臨時有事沒關係。告訴系統你今天的狀態與剩餘時間，系統會分析期限與依賴關係提出建議，<strong>經你確認後才會套用</strong>。
         </p>
-
         <label>1. 今天身體與精神狀況</label>
         <div class="condition-grid" id="conditionGroup">
           <button type="button" class="cond-btn active" data-cond="normal" data-factor="1">😊 正常（100% 步調）</button>
@@ -985,7 +202,6 @@
           <button type="button" class="cond-btn" data-cond="unwell" data-factor="0.4">🤒 身體不適（僅留核心）</button>
           <button type="button" class="cond-btn" data-cond="rest" data-factor="0.15">🛌 需要休息（最低負擔）</button>
         </div>
-
         <div class="form-grid">
           <div class="form-group">
             <label for="availMinutesInput">2. 今天剩餘可用時間（分鐘）</label>
@@ -1000,35 +216,29 @@
             </select>
           </div>
         </div>
-
-        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:6px;" id="btnGeneratePlan">
-          分析今日任務並產生建議
-        </button>
-
+        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:6px;" id="btnGeneratePlan">分析今日任務並產生建議</button>
         <div id="suggestionResults" style="margin-top:16px;"></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. 大型月曆 -->
   <section id="view-calendar" class="view-section">
     <div class="panel-card">
       <div class="cal-header">
         <div class="week-nav">
           <button class="btn btn-sm" id="prevMonth">◀ 上個月</button>
-          <div class="week-label" id="monthLabel">2026年 12月</div>
+          <div class="week-label" id="monthLabel"></div>
           <button class="btn btn-sm" id="nextMonth">下個月 ▶</button>
         </div>
         <div class="summary-pills">
           <span class="pill" style="background:var(--event-bg); color:var(--event-plum);">📌 重要事項</span>
-          <span class="pill" style="background:#FCF9F2; color:#8A6428;">🟡 考前複習期間</span>
-          <span class="pill" style="background:var(--danger-bg); color:var(--danger-rose);">🔴 考試日 / 重要期限</span>
+          <span class="pill" style="background:#FCF9F2; color:#8A6428;">🟡 考前複習期</span>
+          <span class="pill" style="background:var(--danger-bg); color:var(--danger-rose);">🔴 考試日 / 截止</span>
           <button class="btn btn-event btn-sm" id="btnTopNewEvent">+ 新增重要事項</button>
         </div>
       </div>
       <div class="cal-grid" id="calendarGrid"></div>
     </div>
-
     <div class="panel-card" style="margin-top:14px;" id="calDayDetail">
       <div class="panel-title">
         <span id="calSelectedTitle">點選上方日期查看或安排任務</span>
@@ -1041,7 +251,6 @@
     </div>
   </section>
 
-  <!-- 4. 目標與考試週管理 -->
   <section id="view-goals" class="view-section">
     <div class="goals-grid">
       <div class="panel-card">
@@ -1054,14 +263,13 @@
         </p>
         <div id="goalsList"></div>
       </div>
-
       <div class="panel-card">
         <div class="panel-title">
           <span>📚 考試週與考前複習設定</span>
           <button class="btn btn-primary btn-sm" id="btnNewExam">+ 新增考試</button>
         </div>
         <p style="font-size:12.5px; color:var(--text-sub); margin-top:0;">
-          設定考試日期與考前複習週數，月曆將自動標示複習期並提高相關科目提醒權重。
+          即使考試日落在其他科目的複習週內，月曆也會同時並存顯示考試與複習標記。
         </p>
         <div id="examsList"></div>
       </div>
@@ -1083,12 +291,10 @@
           <label for="taskTitle">任務名稱 *</label>
           <input type="text" id="taskTitle" required placeholder="例如：看完中會第一課影片" />
         </div>
-
         <div class="form-group">
           <label for="taskCategory">任務分類 / 科目</label>
-          <input type="text" id="taskCategory" placeholder="例如：中級會計學、稅法、生活" />
+          <input type="text" id="taskCategory" placeholder="例如：中級會計學、稅法" />
         </div>
-
         <div class="form-group">
           <label for="taskPriority">重要程度</label>
           <select id="taskPriority">
@@ -1097,37 +303,30 @@
             <option value="low">低（可隨時延後）</option>
           </select>
         </div>
-
         <div class="form-group">
           <label for="taskEst">預估完成時間（分鐘）</label>
           <input type="number" id="taskEst" min="5" step="5" value="60" required />
         </div>
-
         <div class="form-group">
           <label for="taskDoneMin">已完成時間（分鐘）</label>
           <input type="number" id="taskDoneMin" min="0" step="5" value="0" />
         </div>
-
         <div class="form-group">
           <label for="taskStartDate">開始日期（可選）</label>
           <input type="date" id="taskStartDate" />
         </div>
-
         <div class="form-group">
           <label for="taskPlanDate">預定執行日期（留空＝放入任務池）</label>
           <input type="date" id="taskPlanDate" />
         </div>
-
         <div class="form-group">
           <label for="taskDueDate">真正截止日期（不會因改期而變動）</label>
           <input type="date" id="taskDueDate" />
         </div>
-
         <div class="form-group">
           <label for="taskRemindDays">提前提醒天數</label>
           <input type="number" id="taskRemindDays" min="0" max="60" value="3" />
         </div>
-
         <div class="form-group">
           <label for="taskLock">排程鎖定狀態</label>
           <select id="taskLock">
@@ -1136,20 +335,15 @@
             <option value="locked">🔒 鎖定（系統不得建議更改日期）</option>
           </select>
         </div>
-
         <div class="form-group">
           <label for="taskDep">前置任務（Dependency）</label>
-          <select id="taskDep">
-            <option value="">無前置任務</option>
-          </select>
+          <select id="taskDep"><option value="">無前置任務</option></select>
         </div>
-
         <div class="form-group full">
           <label for="taskNotes">任務備註</label>
           <textarea id="taskNotes" rows="2" placeholder="頁數範圍、重點提醒或拆分說明..."></textarea>
         </div>
       </div>
-
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
         <button type="button" class="btn" onclick="closeModal('taskModal')">取消</button>
         <button type="submit" class="btn btn-primary">儲存任務</button>
@@ -1198,7 +392,7 @@
   </div>
 </div>
 
-<!-- Exam Modal (Create & Edit) -->
+<!-- Exam Modal -->
 <div class="modal-backdrop" id="examModal">
   <div class="modal" style="max-width:440px;">
     <div class="modal-header">
@@ -1262,7 +456,6 @@
     <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
       <button class="btn btn-primary btn-sm" id="btnSaveSettings">儲存設定</button>
     </div>
-
     <hr style="border:none; border-top:1px solid var(--border-color); margin:14px 0;" />
     <label>資料安全備份（JSON 匯出 / 匯入）</label>
     <p style="font-size:12px; color:var(--text-sub); margin:4px 0 10px 0;">
@@ -1278,178 +471,59 @@
   </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast">
   <span id="toastMsg">已更新</span>
   <button class="toast-undo" id="toastUndoBtn">復原</button>
 </div>
 
 <script>
-  // ====== Utilities & Date Helpers ======
   const STORAGE_KEY = 'my_pace_app_v1';
   const WEEKDAYS = ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'];
 
   function toISODate(d) {
     const dt = new Date(d);
-    const y = dt.getFullYear();
-    const m = String(dt.getMonth() + 1).padStart(2, '0');
-    const day = String(dt.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
   }
-
   function addDays(isoStr, days) {
     const [y, m, d] = isoStr.split('-').map(Number);
-    const dt = new Date(y, m - 1, d + days);
-    return toISODate(dt);
+    return toISODate(new Date(y, m - 1, d + days));
   }
-
   function getMonday(isoStr) {
     const [y, m, d] = isoStr.split('-').map(Number);
     const dt = new Date(y, m - 1, d);
     const day = dt.getDay();
-    const diff = day === 0 ? -6 : 1 - day;
-    dt.setDate(dt.getDate() + diff);
+    dt.setDate(dt.getDate() + (day === 0 ? -6 : 1 - day));
     return toISODate(dt);
   }
-
   function formatShortDate(isoStr) {
     if (!isoStr) return '';
     const [, m, d] = isoStr.split('-');
     return `${Number(m)}/${Number(d)}`;
   }
-
   function diffDays(d1, d2) {
-    const a = new Date(d1 + 'T00:00:00');
-    const b = new Date(d2 + 'T00:00:00');
-    return Math.round((b - a) / 86400000);
+    return Math.round((new Date(d2 + 'T00:00:00') - new Date(d1 + 'T00:00:00')) / 86400000);
   }
-
   function uid(prefix = 't_') {
     return prefix + Math.random().toString(36).slice(2, 9);
   }
 
-  // ====== Default Initial State ======
   const TODAY = toISODate(new Date());
   const THIS_MONDAY = getMonday(TODAY);
 
   function createSeedState() {
     const t1 = uid(), t2 = uid(), t3 = uid(), t4 = uid(), t5 = uid();
     return {
-      settings: {
-        dailyCapacityMin: 240,
-        bufferPercent: 30
-      },
+      settings: { dailyCapacityMin: 240, bufferPercent: 30 },
       tasks: [
-        {
-          id: t1,
-          title: '看完中會第一課教學影片',
-          category: '中級會計學',
-          estMin: 180,
-          doneMin: 45,
-          completed: false,
-          startDate: THIS_MONDAY,
-          planDate: TODAY,
-          dueDate: addDays(THIS_MONDAY, 4),
-          remindDays: 2,
-          priority: 'high',
-          dependencyId: '',
-          lockState: 'fixed-deadline',
-          notes: '共 180 分鐘，已看 45 分鐘，剩餘可彈性拆分'
-        },
-        {
-          id: t2,
-          title: '整理中會第一課核心觀念筆記',
-          category: '中級會計學',
-          estMin: 60,
-          doneMin: 0,
-          completed: false,
-          startDate: '',
-          planDate: addDays(TODAY, 1),
-          dueDate: addDays(THIS_MONDAY, 5),
-          remindDays: 2,
-          priority: 'normal',
-          dependencyId: t1,
-          lockState: 'flexible',
-          notes: '需先看完第一課影片才會解鎖'
-        },
-        {
-          id: t3,
-          title: '練習第一課習題與訂正錯題',
-          category: '中級會計學',
-          estMin: 90,
-          doneMin: 0,
-          completed: false,
-          startDate: '',
-          planDate: addDays(THIS_MONDAY, 4),
-          dueDate: addDays(THIS_MONDAY, 6),
-          remindDays: 2,
-          priority: 'high',
-          dependencyId: t2,
-          lockState: 'flexible',
-          notes: ''
-        },
-        {
-          id: t4,
-          title: '稅法架構重點整理（所得稅章節）',
-          category: '稅法',
-          estMin: 60,
-          doneMin: 0,
-          completed: false,
-          startDate: '',
-          planDate: addDays(THIS_MONDAY, 2),
-          dueDate: addDays(THIS_MONDAY, 10),
-          remindDays: 3,
-          priority: 'normal',
-          dependencyId: '',
-          lockState: 'flexible',
-          notes: '獨立科目，不受中會進度影響'
-        },
-        {
-          id: t5,
-          title: '多益高頻單字聽力練習 1 回',
-          category: '英文',
-          estMin: 40,
-          doneMin: 0,
-          completed: false,
-          startDate: '',
-          planDate: '',
-          dueDate: '',
-          remindDays: 1,
-          priority: 'low',
-          dependencyId: '',
-          lockState: 'flexible',
-          notes: '精神不錯時從任務池拉進當日'
-        }
+        { id: t1, title: '看完中會第一課教學影片', category: '中級會計學', estMin: 180, doneMin: 45, completed: false, startDate: THIS_MONDAY, planDate: TODAY, dueDate: addDays(THIS_MONDAY, 4), remindDays: 2, priority: 'high', dependencyId: '', lockState: 'fixed-deadline', notes: '共 180 分鐘，已看 45 分鐘，剩餘可彈性拆分' },
+        { id: t2, title: '整理中會第一課核心觀念筆記', category: '中級會計學', estMin: 60, doneMin: 0, completed: false, startDate: '', planDate: addDays(TODAY, 1), dueDate: addDays(THIS_MONDAY, 5), remindDays: 2, priority: 'normal', dependencyId: t1, lockState: 'flexible', notes: '需先看完第一課影片才會解鎖' },
+        { id: t3, title: '練習第一課習題與訂正錯題', category: '中級會計學', estMin: 90, doneMin: 0, completed: false, startDate: '', planDate: addDays(THIS_MONDAY, 4), dueDate: addDays(THIS_MONDAY, 6), remindDays: 2, priority: 'high', dependencyId: t2, lockState: 'flexible', notes: '' },
+        { id: t4, title: '稅法架構重點整理（所得稅章節）', category: '稅法', estMin: 60, doneMin: 0, completed: false, startDate: '', planDate: addDays(THIS_MONDAY, 2), dueDate: addDays(THIS_MONDAY, 10), remindDays: 3, priority: 'normal', dependencyId: '', lockState: 'flexible', notes: '獨立科目，不受中會進度影響' },
+        { id: t5, title: '多益高頻單字聽力練習 1 回', category: '英文', estMin: 40, doneMin: 0, completed: false, startDate: '', planDate: '', dueDate: '', remindDays: 1, priority: 'low', dependencyId: '', lockState: 'flexible', notes: '精神不錯時從任務池拉進當日' }
       ],
-      events: [
-        {
-          id: 'ev_1',
-          title: '繳交學習心得報告截止',
-          date: addDays(THIS_MONDAY, 3),
-          tag: '重要日子',
-          note: '記得確認上傳格式'
-        }
-      ],
-      goals: [
-        {
-          id: 'g_1',
-          title: '本週中會學習推進目標',
-          category: '中級會計學',
-          minTarget: '完成 1 堂課影片（最低標準）',
-          idealTarget: '完成 2 堂課＋觀念筆記（理想標準）',
-          stretchTarget: '完成 3 堂課＋習題練習（額外挑戰）',
-          achievedLevel: 'min'
-        }
-      ],
-      exams: [
-        {
-          id: 'e_1',
-          subject: '中級會計學 期中測驗',
-          category: '中級會計學',
-          examDate: addDays(THIS_MONDAY, 18),
-          reviewWeeks: 2
-        }
-      ]
+      events: [{ id: 'ev_1', title: '繳交學習心得報告截止', date: addDays(THIS_MONDAY, 3), tag: '重要日子', note: '記得確認上傳格式' }],
+      goals: [{ id: 'g_1', title: '本週中會學習推進目標', category: '中級會計學', minTarget: '完成 1 堂課影片（最低標準）', idealTarget: '完成 2 堂課＋觀念筆記（理想標準）', stretchTarget: '完成 3 堂課＋習題練習（額外挑戰）', achievedLevel: 'min' }],
+      exams: [{ id: 'e_1', subject: '中級會計學 期中測驗', category: '中級會計學', examDate: addDays(THIS_MONDAY, 18), reviewWeeks: 2 }]
     };
   }
 
@@ -1471,9 +545,7 @@
       if (!Array.isArray(parsed.goals)) parsed.goals = [];
       if (!Array.isArray(parsed.exams)) parsed.exams = [];
       return parsed;
-    } catch (e) {
-      return createSeedState();
-    }
+    } catch (e) { return createSeedState(); }
   }
 
   function saveState(recordUndo = true) {
@@ -1485,7 +557,6 @@
     window._lastSnapshot = JSON.stringify(state);
     renderAll();
   }
-
   window._lastSnapshot = JSON.stringify(state);
 
   function showToast(msg, allowUndo = true) {
@@ -1498,10 +569,7 @@
   }
 
   function performUndo() {
-    if (!undoStack.length) {
-      showToast('目前沒有可復原的操作', false);
-      return;
-    }
+    if (!undoStack.length) { showToast('目前沒有可復原的操作', false); return; }
     const prev = undoStack.pop();
     state = JSON.parse(prev);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1509,41 +577,33 @@
     renderAll();
     showToast('已復原上一步操作', false);
   }
-
   document.getElementById('btnUndo').onclick = performUndo;
   document.getElementById('toastUndoBtn').onclick = performUndo;
 
-  // ====== Core Domain Logic ======
   function getRemainingMin(task) {
-    if (task.completed) return 0;
-    return Math.max(0, (Number(task.estMin) || 0) - (Number(task.doneMin) || 0));
+    return task.completed ? 0 : Math.max(0, (Number(task.estMin) || 0) - (Number(task.doneMin) || 0));
   }
-
   function isTaskBlocked(task) {
     if (!task.dependencyId) return false;
     const dep = state.tasks.find(t => t.id === task.dependencyId);
     return dep ? !dep.completed : false;
   }
-
   function hasCircularDependency(taskId, candidateDepId) {
     let curr = candidateDepId;
     const visited = new Set();
     while (curr) {
-      if (curr === taskId) return true;
-      if (visited.has(curr)) return true;
+      if (curr === taskId || visited.has(curr)) return true;
       visited.add(curr);
       const found = state.tasks.find(t => t.id === curr);
       curr = found ? found.dependencyId : '';
     }
     return false;
   }
-
   function getRecommendedDailyLimit() {
     const cap = Number(state.settings.dailyCapacityMin) || 240;
     const buf = Number(state.settings.bufferPercent) || 30;
     return Math.round(cap * (1 - buf / 100));
   }
-
   function getDayWorkload(isoDate) {
     const tasks = state.tasks.filter(t => t.planDate === isoDate);
     const totalRemaining = tasks.reduce((sum, t) => sum + getRemainingMin(t), 0);
@@ -1551,72 +611,71 @@
     return { tasks, totalRemaining, totalDone };
   }
 
-  function getExamStatusForDate(isoDate) {
+  // 同時回傳當天「所有考試日」與「所有考前複習」，互不覆蓋
+  function getExamInfoForDate(isoDate) {
+    const examsToday = [];
+    const reviewsToday = [];
     for (const ex of state.exams) {
-      if (ex.examDate === isoDate) return { type: 'exam', exam: ex };
-      const startReview = addDays(ex.examDate, -(Number(ex.reviewWeeks || 2) * 7));
-      if (isoDate >= startReview && isoDate < ex.examDate) {
-        return { type: 'review', exam: ex };
+      if (!ex.examDate) continue;
+      if (ex.examDate === isoDate) {
+        examsToday.push(ex);
+      } else {
+        const weeks = Number(ex.reviewWeeks || 0);
+        if (weeks > 0) {
+          const startReview = addDays(ex.examDate, -(weeks * 7));
+          if (isoDate >= startReview && isoDate < ex.examDate) {
+            reviewsToday.push(ex);
+          }
+        }
       }
     }
-    return null;
+    return { examsToday, reviewsToday };
   }
 
   function checkScheduleWarnings(task, targetDate) {
     const warnings = [];
     if (!targetDate) return warnings;
-
-    if (task.dueDate && targetDate > task.dueDate) {
-      warnings.push(`⚠️ 超過真正截止日期（${task.dueDate}）！`);
-    }
+    if (task.dueDate && targetDate > task.dueDate) warnings.push(`⚠️ 超過真正截止日期（${task.dueDate}）！`);
     if (task.dependencyId) {
       const dep = state.tasks.find(t => t.id === task.dependencyId);
-      if (dep && dep.planDate && targetDate < dep.planDate) {
-        warnings.push(`⚠️ 早於前置任務「${dep.title}」的排定日期（${dep.planDate}）`);
-      }
+      if (dep && dep.planDate && targetDate < dep.planDate) warnings.push(`⚠️ 早於前置任務「${dep.title}」（${dep.planDate}）`);
     }
-    const dependents = state.tasks.filter(t => t.dependencyId === task.id && !t.completed);
-    dependents.forEach(sub => {
-      if (sub.planDate && targetDate > sub.planDate) {
-        warnings.push(`⚠️ 延後將影響後續任務「${sub.title}」（原定 ${sub.planDate}）`);
-      }
+    state.tasks.filter(t => t.dependencyId === task.id && !t.completed).forEach(sub => {
+      if (sub.planDate && targetDate > sub.planDate) warnings.push(`⚠️ 延後將影響後續任務「${sub.title}」（原定 ${sub.planDate}）`);
     });
-
     const { totalRemaining } = getDayWorkload(targetDate);
     const recLimit = getRecommendedDailyLimit();
     const newTotal = totalRemaining + (task.planDate === targetDate ? 0 : getRemainingMin(task));
-    if (newTotal > recLimit) {
-      warnings.push(`⚠️ 該日累計 ${newTotal} 分鐘，已超過保留緩衝後的建議上限（${recLimit} 分鐘）`);
-    }
+    if (newTotal > recLimit) warnings.push(`⚠️ 該日累計 ${newTotal} 分鐘，已超過建議上限（${recLimit} 分鐘）`);
     return warnings;
   }
 
-  // ====== Render: Week Planner (2x4 Journal Grid) ======
+  // ====== Week View ======
   function renderWeekView() {
     const grid = document.getElementById('weekGrid');
     grid.innerHTML = '';
-
     const endSunday = addDays(currentWeekMonday, 6);
-    document.getElementById('weekRangeLabel').textContent =
-      `${currentWeekMonday.replaceAll('-', '/')} - ${formatShortDate(endSunday)}`;
+    document.getElementById('weekRangeLabel').textContent = `${currentWeekMonday.replaceAll('-', '/')} - ${formatShortDate(endSunday)}`;
 
     const recLimit = getRecommendedDailyLimit();
-    let weekTotalMin = 0;
-    let weekDoneMin = 0;
-    let overloadDays = 0;
+    let weekTotalMin = 0, weekDoneMin = 0, overloadDays = 0;
 
     for (let i = 0; i < 7; i++) {
       const dateStr = addDays(currentWeekMonday, i);
       const { tasks, totalRemaining, totalDone } = getDayWorkload(dateStr);
       const dayEvents = (state.events || []).filter(ev => ev.date === dateStr);
+      const { examsToday, reviewsToday } = getExamInfoForDate(dateStr);
+
       weekTotalMin += totalRemaining + totalDone;
       weekDoneMin += totalDone;
       if (totalRemaining > recLimit) overloadDays++;
 
       const isToday = dateStr === TODAY;
-      const examInfo = getExamStatusForDate(dateStr);
       const pct = Math.min(100, Math.round((totalRemaining / Math.max(1, recLimit)) * 100));
       const fillClass = totalRemaining > state.settings.dailyCapacityMin ? 'over' : (totalRemaining > recLimit ? 'warn' : '');
+
+      const examBadgesHtml = examsToday.map(ex => `<span class="exam-badge">🔴 ${escapeHtml(ex.subject)}</span>`).join('');
+      const reviewBadgeHtml = reviewsToday.length ? `<span class="review-badge">🟡 ${reviewsToday.map(r => escapeHtml(r.category || r.subject)).join('、')}複習期</span>` : '';
 
       const card = document.createElement('div');
       card.className = `day-card ${isToday ? 'today' : ''}`;
@@ -1629,7 +688,8 @@
             <span class="day-name">${WEEKDAYS[i]}</span>
             <span class="day-date">${formatShortDate(dateStr)}</span>
             ${isToday ? '<span class="today-badge">今天</span>' : ''}
-            ${examInfo ? `<span class="exam-badge">${examInfo.type === 'exam' ? '🔴 考試日' : '🟡 考前複習'}</span>` : ''}
+            ${examBadgesHtml}
+            ${reviewBadgeHtml}
           </div>
           <button class="btn btn-ghost btn-sm" onclick="openTaskModal(null, '${dateStr}')">+ 新增</button>
         </div>
@@ -1638,28 +698,21 @@
           <span>待辦負荷：<strong>${totalRemaining}</strong> / 建議 ${recLimit} 分鐘</span>
           <span>${totalRemaining > recLimit ? '⚠️ 略滿，建議留白' : '🌿 步調舒適'}</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill ${fillClass}" style="width:${pct}%"></div>
-        </div>
-        <div class="task-list" id="list-${dateStr}"></div>
+        <div class="progress-track"><div class="progress-fill ${fillClass}" style="width:${pct}%"></div></div>
+        <div class="task-list"></div>
       `;
 
       const listEl = card.querySelector('.task-list');
-      if (!tasks.length) {
-        listEl.innerHTML = `<div class="empty-hint">保留彈性空白，或從任務池拖曳任務至此</div>`;
-      } else {
-        tasks.forEach(task => listEl.appendChild(createTaskElement(task)));
-      }
+      if (!tasks.length) listEl.innerHTML = `<div class="empty-hint">保留彈性空白，或從任務池拖曳任務至此</div>`;
+      else tasks.forEach(task => listEl.appendChild(createTaskElement(task)));
       grid.appendChild(card);
     }
 
-    // 8th Card: Unassigned Task Pool
     const poolTasks = state.tasks.filter(t => !t.planDate);
     const poolCard = document.createElement('div');
     poolCard.className = 'day-card pool-card';
     poolCard.dataset.date = '';
     attachDropHandlers(poolCard, '');
-
     poolCard.innerHTML = `
       <div class="day-header">
         <div class="day-title-group">
@@ -1668,21 +721,15 @@
         </div>
         <button class="btn btn-primary btn-sm" onclick="openTaskModal(null, '')">+ 放入池中</button>
       </div>
-      <div class="workload-row">
-        <span>尚未指定日期的任務，隨時拖曳至左側日期</span>
-      </div>
-      <div class="task-list" id="list-pool"></div>
+      <div class="workload-row"><span>尚未指定日期的任務，隨時拖曳至左側日期</span></div>
+      <div class="task-list"></div>
     `;
     const poolList = poolCard.querySelector('.task-list');
-    if (!poolTasks.length) {
-      poolList.innerHTML = `<div class="empty-hint">任務池目前清空，有靈感隨時先丟進來</div>`;
-    } else {
-      poolTasks.forEach(task => poolList.appendChild(createTaskElement(task)));
-    }
+    if (!poolTasks.length) poolList.innerHTML = `<div class="empty-hint">任務池目前清空，有靈感隨時先丟進來</div>`;
+    else poolTasks.forEach(task => poolList.appendChild(createTaskElement(task)));
     grid.appendChild(poolCard);
 
-    const pills = document.getElementById('weekSummaryPills');
-    pills.innerHTML = `
+    document.getElementById('weekSummaryPills').innerHTML = `
       <span class="pill">本週總排程：${Math.round(weekTotalMin / 60 * 10) / 10} 小時</span>
       <span class="pill">已完成：${Math.round(weekDoneMin / 60 * 10) / 10} 小時</span>
       ${overloadDays > 0 ? `<span class="pill pill-warn">⚠️ 有 ${overloadDays} 天超過建議負荷</span>` : '<span class="pill">✨ 全週保留 30% 緩衝</span>'}
@@ -1698,18 +745,14 @@
     const el = document.createElement('div');
     el.className = `task-item ${task.completed ? 'completed' : ''} ${blocked ? 'blocked' : ''} ${task.priority === 'high' ? 'high-priority' : ''}`;
     el.draggable = true;
-
-    el.addEventListener('dragstart', e => {
-      e.dataTransfer.setData('text/plain', task.id);
-      e.dataTransfer.effectAllowed = 'move';
-    });
+    el.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', task.id); e.dataTransfer.effectAllowed = 'move'; });
 
     const lockIcon = task.lockState === 'locked' ? '🔒 鎖定' : (task.lockState === 'fixed-deadline' ? '📌 固定期限' : '');
     const dueWarn = task.dueDate && !task.completed && diffDays(TODAY, task.dueDate) <= (task.remindDays || 3);
 
     el.innerHTML = `
       <div class="task-top">
-        <input type="checkbox" class="task-check" ${task.completed ? 'checked' : ''} ${blocked ? 'title="前置任務尚未完成"' : ''} />
+        <input type="checkbox" class="task-check" ${task.completed ? 'checked' : ''} />
         <div class="task-main">
           <div class="task-title">${escapeHtml(task.title)}</div>
           <div class="task-meta">
@@ -1735,7 +778,7 @@
     el.querySelector('.task-check').addEventListener('change', e => {
       if (blocked && e.target.checked) {
         e.target.checked = false;
-        alert(`前置任務「${depTask ? depTask.title : ''}」尚未完成，請先完成前置步驟才能解鎖此任務。`);
+        alert(`前置任務「${depTask ? depTask.title : ''}」尚未完成，請先完成前置步驟才能解鎖。`);
         return;
       }
       task.completed = e.target.checked;
@@ -1743,11 +786,7 @@
       saveState();
       showToast(task.completed ? `已完成「${task.title}」` : `已取消完成「${task.title}」`);
     });
-
-    el.querySelectorAll('.icon-btn').forEach(btn => {
-      btn.addEventListener('click', () => handleTaskAction(btn.dataset.act, task));
-    });
-
+    el.querySelectorAll('.icon-btn').forEach(btn => btn.addEventListener('click', () => handleTaskAction(btn.dataset.act, task)));
     return el;
   }
 
@@ -1755,16 +794,14 @@
     const el = document.createElement('div');
     el.className = 'task-item event-card';
     el.innerHTML = `
-      <div class="task-top">
-        <div class="task-main">
-          <div class="task-title">📌 ${escapeHtml(ev.title)}</div>
-          <div class="task-meta">
-            <span class="tag tag-event">${escapeHtml(ev.tag || '重要事項')}</span>
-            <span class="tag">${ev.date}</span>
-            ${ev.note ? `<span class="tag">${escapeHtml(ev.note)}</span>` : ''}
-          </div>
+      <div class="task-top"><div class="task-main">
+        <div class="task-title">📌 ${escapeHtml(ev.title)}</div>
+        <div class="task-meta">
+          <span class="tag tag-event">${escapeHtml(ev.tag || '重要事項')}</span>
+          <span class="tag">${ev.date}</span>
+          ${ev.note ? `<span class="tag">${escapeHtml(ev.note)}</span>` : ''}
         </div>
-      </div>
+      </div></div>
       <div class="task-actions">
         <button class="icon-btn" data-act="edit-ev">✏️ 編輯</button>
         <button class="icon-btn" data-act="del-ev" style="color:var(--danger-rose);">🗑 刪除</button>
@@ -1781,21 +818,34 @@
     return el;
   }
 
+  function createExamDetailElement(ex) {
+    const el = document.createElement('div');
+    el.className = 'task-item exam-card-detail';
+    el.innerHTML = `
+      <div class="task-top"><div class="task-main">
+        <div class="task-title">🔴 考試日：${escapeHtml(ex.subject)}</div>
+        <div class="task-meta">
+          <span class="tag tag-due">${ex.examDate}</span>
+          ${ex.category ? `<span class="tag tag-cat">${escapeHtml(ex.category)}</span>` : ''}
+          <span class="tag">考前複習 ${ex.reviewWeeks} 週</span>
+        </div>
+      </div></div>
+      <div class="task-actions">
+        <button class="icon-btn" onclick="openExamModal('${ex.id}')">✏️ 編輯考試</button>
+        <button class="icon-btn" style="color:var(--danger-rose);" onclick="deleteExam('${ex.id}')">🗑 刪除</button>
+      </div>
+    `;
+    return el;
+  }
+
   function attachDropHandlers(container, targetDate) {
-    container.addEventListener('dragover', e => {
-      e.preventDefault();
-      container.classList.add('drag-over');
-    });
-    container.addEventListener('dragleave', () => {
-      container.classList.remove('drag-over');
-    });
+    container.addEventListener('dragover', e => { e.preventDefault(); container.classList.add('drag-over'); });
+    container.addEventListener('dragleave', () => container.classList.remove('drag-over'));
     container.addEventListener('drop', e => {
       e.preventDefault();
       container.classList.remove('drag-over');
-      const taskId = e.dataTransfer.getData('text/plain');
-      const task = state.tasks.find(t => t.id === taskId);
-      if (!task || task.planDate === targetDate) return;
-      moveTaskToDate(task, targetDate);
+      const task = state.tasks.find(t => t.id === e.dataTransfer.getData('text/plain'));
+      if (task && task.planDate !== targetDate) moveTaskToDate(task, targetDate);
     });
   }
 
@@ -1803,46 +853,26 @@
     const warnings = checkScheduleWarnings(task, targetDate);
     task.planDate = targetDate;
     saveState();
-    if (warnings.length) {
-      showToast(`已移動（${warnings[0]}）`);
-    } else {
-      showToast(targetDate ? `已移至 ${formatShortDate(targetDate)}` : '已退回待分配任務池');
-    }
+    showToast(warnings.length ? `已移動（${warnings[0]}）` : (targetDate ? `已移至 ${formatShortDate(targetDate)}` : '已退回待分配任務池'));
   }
 
   function handleTaskAction(act, task) {
-    if (act === 'edit') {
-      openTaskModal(task);
-    } else if (act === 'del') {
-      if (confirm(`確定要刪除「${task.title}」嗎？`)) {
-        state.tasks = state.tasks.filter(t => t.id !== task.id);
-        state.tasks.forEach(t => { if (t.dependencyId === task.id) t.dependencyId = ''; });
-        saveState();
-        showToast('已刪除任務');
-      }
-    } else if (act === 'tomorrow') {
-      const base = task.planDate || TODAY;
-      moveTaskToDate(task, addDays(base, 1));
-    } else if (act === 'progress') {
-      openProgressModal(task);
-    } else if (act === 'split') {
-      openSplitModal(task);
-    } else if (act === 'move') {
-      openMoveModal(task);
-    }
+    if (act === 'edit') openTaskModal(task);
+    else if (act === 'del' && confirm(`確定要刪除「${task.title}」嗎？`)) {
+      state.tasks = state.tasks.filter(t => t.id !== task.id);
+      state.tasks.forEach(t => { if (t.dependencyId === task.id) t.dependencyId = ''; });
+      saveState(); showToast('已刪除任務');
+    } else if (act === 'tomorrow') moveTaskToDate(task, addDays(task.planDate || TODAY, 1));
+    else if (act === 'progress') openProgressModal(task);
+    else if (act === 'split') openSplitModal(task);
+    else if (act === 'move') openMoveModal(task);
   }
 
-  // ====== Partial Progress, Split & Move Modals ======
   function openProgressModal(task) {
     document.getElementById('actionModalTitle').textContent = '⏳ 紀錄部分完成進度';
     document.getElementById('actionModalBody').innerHTML = `
-      <p style="font-size:13px; color:var(--text-sub); margin-top:0;">
-        <strong>${escapeHtml(task.title)}</strong>（總預估 ${task.estMin} 分鐘）
-      </p>
-      <div class="form-group">
-        <label>目前累積已完成時間（分鐘）</label>
-        <input type="number" id="inpPartialMin" min="0" max="${task.estMin}" step="5" value="${task.doneMin || 0}" />
-      </div>
+      <p style="font-size:13px; color:var(--text-sub); margin-top:0;"><strong>${escapeHtml(task.title)}</strong>（總預估 ${task.estMin} 分鐘）</p>
+      <div class="form-group"><label>目前累積已完成時間（分鐘）</label><input type="number" id="inpPartialMin" min="0" max="${task.estMin}" step="5" value="${task.doneMin || 0}" /></div>
       <div style="display:flex; gap:6px; margin-bottom:12px;">
         <button type="button" class="btn btn-sm" onclick="document.getElementById('inpPartialMin').value=Math.round(${task.estMin}*0.25)">25%</button>
         <button type="button" class="btn btn-sm" onclick="document.getElementById('inpPartialMin').value=Math.round(${task.estMin}*0.5)">50%</button>
@@ -1852,66 +882,37 @@
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn" onclick="closeModal('actionModal')">取消</button>
         <button class="btn btn-primary" id="btnSavePartial">更新進度</button>
-      </div>
-    `;
+      </div>`;
     document.getElementById('btnSavePartial').onclick = () => {
       const val = Math.max(0, Math.min(task.estMin, Number(document.getElementById('inpPartialMin').value) || 0));
-      task.doneMin = val;
-      task.completed = val >= task.estMin;
-      closeModal('actionModal');
-      saveState();
-      showToast(`已更新進度：完成 ${val} 分鐘，剩餘 ${task.estMin - val} 分鐘`);
+      task.doneMin = val; task.completed = val >= task.estMin;
+      closeModal('actionModal'); saveState(); showToast(`已更新進度：完成 ${val} 分鐘`);
     };
     openModal('actionModal');
   }
 
   function openSplitModal(task) {
     const rem = getRemainingMin(task);
-    if (rem < 15) {
-      alert('剩餘時間少於 15 分鐘，建議直接完成即可！');
-      return;
-    }
+    if (rem < 15) { alert('剩餘時間少於 15 分鐘，建議直接完成即可！'); return; }
     const half = Math.round(rem / 2);
     document.getElementById('actionModalTitle').textContent = '✂️ 拆分剩餘工作量';
     document.getElementById('actionModalBody').innerHTML = `
-      <p style="font-size:13px; color:var(--text-sub); margin-top:0;">
-        將「<strong>${escapeHtml(task.title)}</strong>」目前剩餘的 <strong>${rem} 分鐘</strong> 拆成兩部分，減輕單日負擔：
-      </p>
-      <div class="form-group">
-        <label>第一部分保留時間（分鐘）</label>
-        <input type="number" id="inpSplitA" min="5" max="${rem - 5}" step="5" value="${half}" />
-      </div>
-      <div class="form-group">
-        <label>第二部分安排日期（留空＝放入任務池）</label>
-        <input type="date" id="inpSplitDateB" value="${task.planDate ? addDays(task.planDate, 1) : ''}" />
-      </div>
+      <p style="font-size:13px; color:var(--text-sub); margin-top:0;">將「<strong>${escapeHtml(task.title)}</strong>」剩餘 <strong>${rem} 分鐘</strong> 拆成兩部分：</p>
+      <div class="form-group"><label>第一部分保留時間（分鐘）</label><input type="number" id="inpSplitA" min="5" max="${rem - 5}" step="5" value="${half}" /></div>
+      <div class="form-group"><label>第二部分安排日期（留空＝放入任務池）</label><input type="date" id="inpSplitDateB" value="${task.planDate ? addDays(task.planDate, 1) : ''}" /></div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn" onclick="closeModal('actionModal')">取消</button>
         <button class="btn btn-primary" id="btnConfirmSplit">確認拆分</button>
-      </div>
-    `;
+      </div>`;
     document.getElementById('btnConfirmSplit').onclick = () => {
       const partA = Math.max(5, Math.min(rem - 5, Number(document.getElementById('inpSplitA').value) || half));
       const partB = rem - partA;
       const dateB = document.getElementById('inpSplitDateB').value;
-
       task.estMin = (task.doneMin || 0) + partA;
-      const newTask = {
-        ...JSON.parse(JSON.stringify(task)),
-        id: uid(),
-        title: `${task.title}（續）`,
-        estMin: partB,
-        doneMin: 0,
-        completed: false,
-        planDate: dateB
-      };
-      state.tasks.forEach(t => {
-        if (t.dependencyId === task.id) t.dependencyId = newTask.id;
-      });
+      const newTask = { ...JSON.parse(JSON.stringify(task)), id: uid(), title: `${task.title}（續）`, estMin: partB, doneMin: 0, completed: false, planDate: dateB };
+      state.tasks.forEach(t => { if (t.dependencyId === task.id) t.dependencyId = newTask.id; });
       state.tasks.push(newTask);
-      closeModal('actionModal');
-      saveState();
-      showToast(`已拆分為 ${partA} 分鐘與 ${partB} 分鐘`);
+      closeModal('actionModal'); saveState(); showToast(`已拆分為 ${partA} 分鐘與 ${partB} 分鐘`);
     };
     openModal('actionModal');
   }
@@ -1920,75 +921,42 @@
     const dependents = state.tasks.filter(t => t.dependencyId === task.id && !t.completed);
     document.getElementById('actionModalTitle').textContent = '📅 移動 / 重新排程';
     document.getElementById('actionModalBody').innerHTML = `
-      <p style="font-size:13px; color:var(--text-sub); margin-top:0;">
-        選擇「<strong>${escapeHtml(task.title)}</strong>」的新執行日期（真正截止日 ${task.dueDate || '無'} 保持不變）：
-      </p>
-      <div class="form-group">
-        <label>指定執行日期</label>
-        <input type="date" id="inpMoveDate" value="${task.planDate || TODAY}" />
-      </div>
-      ${dependents.length ? `
-        <div class="form-group">
-          <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="chkCascadeMove" checked />
-            連動順延 ${dependents.length} 項後續依賴任務
-          </label>
-        </div>
-      ` : ''}
+      <p style="font-size:13px; color:var(--text-sub); margin-top:0;">選擇「<strong>${escapeHtml(task.title)}</strong>」的新執行日期（截止日 ${task.dueDate || '無'} 保持不變）：</p>
+      <div class="form-group"><label>指定執行日期</label><input type="date" id="inpMoveDate" value="${task.planDate || TODAY}" /></div>
+      ${dependents.length ? `<div class="form-group"><label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="chkCascadeMove" checked /> 連動順延 ${dependents.length} 項後續依賴任務</label></div>` : ''}
       <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
         <button class="btn" id="btnToPool">🧺 退回任務池</button>
         <div style="display:flex; gap:8px;">
           <button class="btn" onclick="closeModal('actionModal')">取消</button>
           <button class="btn btn-primary" id="btnConfirmMove">確認移動</button>
         </div>
-      </div>
-    `;
-    document.getElementById('btnToPool').onclick = () => {
-      closeModal('actionModal');
-      moveTaskToDate(task, '');
-    };
+      </div>`;
+    document.getElementById('btnToPool').onclick = () => { closeModal('actionModal'); moveTaskToDate(task, ''); };
     document.getElementById('btnConfirmMove').onclick = () => {
       const newDate = document.getElementById('inpMoveDate').value;
       const oldDate = task.planDate;
       if (dependents.length && document.getElementById('chkCascadeMove')?.checked && oldDate && newDate) {
         const delta = diffDays(oldDate, newDate);
-        if (delta !== 0) {
-          dependents.forEach(dep => {
-            if (dep.planDate && dep.lockState !== 'locked') {
-              dep.planDate = addDays(dep.planDate, delta);
-            }
-          });
-        }
+        if (delta !== 0) dependents.forEach(dep => { if (dep.planDate && dep.lockState !== 'locked') dep.planDate = addDays(dep.planDate, delta); });
       }
-      closeModal('actionModal');
-      moveTaskToDate(task, newDate);
+      closeModal('actionModal'); moveTaskToDate(task, newDate);
     };
     openModal('actionModal');
   }
 
-  // ====== Today View & Dynamic Reschedule Assistant ======
+  // ====== Today View & Dynamic Reschedule ======
   function renderTodayView() {
     document.getElementById('todayDateLabel').textContent = TODAY;
     const { tasks, totalRemaining, totalDone } = getDayWorkload(TODAY);
     const recLimit = getRecommendedDailyLimit();
-
     document.getElementById('todayWorkloadSummary').innerHTML = `
-      <div class="workload-row">
-        <span>今日剩餘待辦：<strong>${totalRemaining} 分鐘</strong>（已完成 ${totalDone} 分鐘）</span>
-        <span>建議上限：${recLimit} 分鐘</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill ${totalRemaining > recLimit ? 'warn' : ''}" style="width:${Math.min(100, Math.round(totalRemaining / Math.max(1, recLimit) * 100))}%"></div>
-      </div>
+      <div class="workload-row"><span>今日剩餘待辦：<strong>${totalRemaining} 分鐘</strong>（已完成 ${totalDone} 分鐘）</span><span>建議上限：${recLimit} 分鐘</span></div>
+      <div class="progress-track"><div class="progress-fill ${totalRemaining > recLimit ? 'warn' : ''}" style="width:${Math.min(100, Math.round(totalRemaining / Math.max(1, recLimit) * 100))}%"></div></div>
     `;
-
     const list = document.getElementById('todayTaskList');
     list.innerHTML = '';
-    if (!tasks.length) {
-      list.innerHTML = `<div class="empty-hint">今天還沒有安排任務，可以好好休息或從週計畫挑選</div>`;
-    } else {
-      tasks.forEach(t => list.appendChild(createTaskElement(t)));
-    }
+    if (!tasks.length) list.innerHTML = `<div class="empty-hint">今天還沒有安排任務，可以好好休息或從週計畫挑選</div>`;
+    else tasks.forEach(t => list.appendChild(createTaskElement(t)));
   }
 
   document.querySelectorAll('#conditionGroup .cond-btn').forEach(btn => {
@@ -1997,30 +965,21 @@
       btn.classList.add('active');
     });
   });
-
-  document.getElementById('btnOpenDynamic').onclick = () => {
-    document.getElementById('dynamicReschedulePanel').scrollIntoView({ behavior: 'smooth' });
-  };
+  document.getElementById('btnOpenDynamic').onclick = () => document.getElementById('dynamicReschedulePanel').scrollIntoView({ behavior: 'smooth' });
 
   document.getElementById('btnGeneratePlan').onclick = () => {
-    const activeCond = document.querySelector('#conditionGroup .cond-btn.active');
-    const condFactor = Number(activeCond?.dataset.factor || 1);
+    const condFactor = Number(document.querySelector('#conditionGroup .cond-btn.active')?.dataset.factor || 1);
     const rawAvail = Math.max(0, Number(document.getElementById('availMinutesInput').value) || 0);
     const reduceMode = document.getElementById('reduceLoadSelect').value;
-
     let effectiveBudget = Math.round(rawAvail * condFactor);
     if (reduceMode === 'yes') effectiveBudget = Math.round(effectiveBudget * 0.75);
     if (reduceMode === 'no') effectiveBudget = rawAvail;
 
     const todayTasks = state.tasks.filter(t => t.planDate === TODAY && !t.completed);
-    if (!todayTasks.length) {
-      document.getElementById('suggestionResults').innerHTML = `<div class="empty-hint">今日目前沒有未完成任務需要調整。</div>`;
-      return;
-    }
+    if (!todayTasks.length) { document.getElementById('suggestionResults').innerHTML = `<div class="empty-hint">今日目前沒有未完成任務需要調整。</div>`; return; }
 
     const scored = todayTasks.map(t => {
-      let score = 0;
-      const reasons = [];
+      let score = 0; const reasons = [];
       if (t.lockState === 'locked') { score += 1000; reasons.push('已設為鎖定'); }
       if (t.dueDate) {
         const dLeft = diffDays(TODAY, t.dueDate);
@@ -2028,8 +987,7 @@
         else if (dLeft <= 3) { score += 250; reasons.push(`距截止僅 ${dLeft} 天`); }
       }
       if (t.priority === 'high') { score += 150; reasons.push('高重要程度'); }
-      const hasDeps = state.tasks.some(x => x.dependencyId === t.id && !x.completed);
-      if (hasDeps) { score += 120; reasons.push('為後續任務前置條件'); }
+      if (state.tasks.some(x => x.dependencyId === t.id && !x.completed)) { score += 120; reasons.push('後續任務前置條件'); }
       return { task: t, score, reasons };
     }).sort((a, b) => b.score - a.score);
 
@@ -2038,8 +996,7 @@
       for (let d = 1; d <= 6; d++) {
         const cand = addDays(TODAY, d);
         if (task.dueDate && cand > task.dueDate) continue;
-        const { totalRemaining } = getDayWorkload(cand);
-        if (totalRemaining + getRemainingMin(task) <= recLimit) return cand;
+        if (getDayWorkload(cand).totalRemaining + getRemainingMin(task) <= recLimit) return cand;
       }
       return addDays(TODAY, 1);
     }
@@ -2047,55 +1004,25 @@
     let usedMin = 0;
     pendingSuggestions = scored.map(({ task, reasons }) => {
       const rem = getRemainingMin(task);
-      let action = 'keep';
-      let keepMin = rem;
-      let targetDate = TODAY;
+      let action = 'keep', keepMin = rem, targetDate = TODAY;
       let reasonText = reasons.length ? reasons.join('、') : '今日時間充裕可執行';
-
-      if (task.lockState === 'locked') {
-        action = 'keep';
-        usedMin += rem;
-      } else if (usedMin + rem <= effectiveBudget) {
-        action = 'keep';
-        usedMin += rem;
-      } else if (effectiveBudget - usedMin >= 20 && rem >= 40) {
-        action = 'shorten';
-        keepMin = effectiveBudget - usedMin;
-        targetDate = findBestTargetDate(task);
-        usedMin += keepMin;
-        reasonText = `今日可用負荷有限，建議先做 ${keepMin} 分鐘，其餘移至 ${formatShortDate(targetDate)}`;
-      } else if (task.dueDate && diffDays(TODAY, task.dueDate) <= 1) {
-        action = 'keep';
-        usedMin += rem;
-        reasonText = '⚠️ 截止日迫近，建議優先保留';
-      } else {
-        targetDate = findBestTargetDate(task);
-        action = task.dueDate ? 'move' : 'pool';
+      if (task.lockState === 'locked' || usedMin + rem <= effectiveBudget) { action = 'keep'; usedMin += rem; }
+      else if (effectiveBudget - usedMin >= 20 && rem >= 40) {
+        action = 'shorten'; keepMin = effectiveBudget - usedMin; targetDate = findBestTargetDate(task); usedMin += keepMin;
+        reasonText = `建議先做 ${keepMin} 分鐘，其餘移至 ${formatShortDate(targetDate)}`;
+      } else if (task.dueDate && diffDays(TODAY, task.dueDate) <= 1) { action = 'keep'; usedMin += rem; reasonText = '⚠️ 截止日迫近，建議優先保留'; }
+      else {
+        targetDate = findBestTargetDate(task); action = task.dueDate ? 'move' : 'pool';
         reasonText = `超出今日建議負荷（${effectiveBudget}m），建議${action === 'pool' ? '先退回任務池' : `改排至 ${formatShortDate(targetDate)}`}`;
       }
-
-      return {
-        taskId: task.id,
-        title: task.title,
-        remMin: rem,
-        action,
-        keepMin,
-        targetDate,
-        reasonText
-      };
+      return { taskId: task.id, title: task.title, remMin: rem, action, keepMin, targetDate, reasonText };
     });
-
     renderSuggestionList(effectiveBudget);
   };
 
   function renderSuggestionList(effectiveBudget) {
     const container = document.getElementById('suggestionResults');
-    container.innerHTML = `
-      <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--sage-dark);">
-        📋 建議調整方案（考量狀態後建議今日上限：${effectiveBudget} 分鐘）
-      </div>
-    `;
-
+    container.innerHTML = `<div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--sage-dark);">📋 建議調整方案（考量狀態後建議今日上限：${effectiveBudget} 分鐘）</div>`;
     pendingSuggestions.forEach((sug, idx) => {
       const card = document.createElement('div');
       card.className = 'suggestion-card';
@@ -2103,102 +1030,57 @@
         <div style="font-weight:700; font-size:13.5px;">${escapeHtml(sug.title)}（剩 ${sug.remMin} 分鐘）</div>
         <div class="suggestion-reason">💡 ${sug.reasonText}</div>
         <div class="form-grid" style="margin-top:6px;">
-          <div class="form-group" style="margin:0;">
-            <label>處理方式（可自行修改）</label>
+          <div class="form-group" style="margin:0;"><label>處理方式</label>
             <select data-idx="${idx}" class="sug-action">
               <option value="keep" ${sug.action === 'keep' ? 'selected' : ''}>✅ 保留今日執行</option>
-              <option value="shorten" ${sug.action === 'shorten' ? 'selected' : ''}>✂️ 縮短（今日做部分，其餘改期）</option>
+              <option value="shorten" ${sug.action === 'shorten' ? 'selected' : ''}>✂️ 縮短（做部分，其餘改期）</option>
               <option value="move" ${sug.action === 'move' ? 'selected' : ''}>📅 移動至指定日期</option>
               <option value="pool" ${sug.action === 'pool' ? 'selected' : ''}>🧺 擱置（退回任務池）</option>
             </select>
           </div>
-          <div class="form-group" style="margin:0;">
-            <label>${sug.action === 'shorten' ? '今日執行分鐘 / 剩餘改期日' : '目標日期'}</label>
+          <div class="form-group" style="margin:0;"><label>${sug.action === 'shorten' ? '今日分鐘 / 改期日' : '目標日期'}</label>
             <div style="display:flex; gap:4px;">
               ${sug.action === 'shorten' ? `<input type="number" class="sug-keepmin" data-idx="${idx}" value="${sug.keepMin}" min="5" max="${sug.remMin - 5}" style="width:75px;" />` : ''}
               <input type="date" class="sug-date" data-idx="${idx}" value="${sug.targetDate}" ${sug.action === 'keep' || sug.action === 'pool' ? 'disabled' : ''} />
             </div>
           </div>
-        </div>
-      `;
+        </div>`;
       container.appendChild(card);
     });
-
-    container.querySelectorAll('.sug-action').forEach(sel => {
-      sel.addEventListener('change', e => {
-        const i = Number(e.target.dataset.idx);
-        pendingSuggestions[i].action = e.target.value;
-        if (pendingSuggestions[i].targetDate === TODAY) {
-          pendingSuggestions[i].targetDate = addDays(TODAY, 1);
-        }
-        renderSuggestionList(effectiveBudget);
-      });
-    });
-
-    container.querySelectorAll('.sug-date').forEach(inp => {
-      inp.addEventListener('change', e => {
-        pendingSuggestions[Number(e.target.dataset.idx)].targetDate = e.target.value;
-      });
-    });
-
-    container.querySelectorAll('.sug-keepmin').forEach(inp => {
-      inp.addEventListener('change', e => {
-        pendingSuggestions[Number(e.target.dataset.idx)].keepMin = Number(e.target.value);
-      });
-    });
-
+    container.querySelectorAll('.sug-action').forEach(sel => sel.addEventListener('change', e => {
+      const i = Number(e.target.dataset.idx); pendingSuggestions[i].action = e.target.value;
+      if (pendingSuggestions[i].targetDate === TODAY) pendingSuggestions[i].targetDate = addDays(TODAY, 1);
+      renderSuggestionList(effectiveBudget);
+    }));
+    container.querySelectorAll('.sug-date').forEach(inp => inp.addEventListener('change', e => pendingSuggestions[Number(e.target.dataset.idx)].targetDate = e.target.value));
+    container.querySelectorAll('.sug-keepmin').forEach(inp => inp.addEventListener('change', e => pendingSuggestions[Number(e.target.dataset.idx)].keepMin = Number(e.target.value)));
     const applyBtn = document.createElement('button');
-    applyBtn.className = 'btn btn-primary';
-    applyBtn.style.cssText = 'width:100%; justify-content:center; margin-top:8px;';
+    applyBtn.className = 'btn btn-primary'; applyBtn.style.cssText = 'width:100%; justify-content:center; margin-top:8px;';
     applyBtn.textContent = '✔ 確認並套用以上調整';
-    applyBtn.onclick = applyDynamicSuggestions;
+    applyBtn.onclick = () => {
+      pendingSuggestions.forEach(sug => {
+        const task = state.tasks.find(t => t.id === sug.taskId); if (!task) return;
+        if (sug.action === 'keep') task.planDate = TODAY;
+        else if (sug.action === 'pool') task.planDate = '';
+        else if (sug.action === 'move') task.planDate = sug.targetDate || addDays(TODAY, 1);
+        else if (sug.action === 'shorten') {
+          const rem = getRemainingMin(task);
+          const keep = Math.max(5, Math.min(rem - 5, Number(sug.keepMin) || Math.round(rem / 2)));
+          task.estMin = (task.doneMin || 0) + keep;
+          state.tasks.push({ ...JSON.parse(JSON.stringify(task)), id: uid(), title: `${task.title}（續）`, estMin: rem - keep, doneMin: 0, completed: false, planDate: sug.targetDate || addDays(TODAY, 1) });
+        }
+      });
+      pendingSuggestions = []; document.getElementById('suggestionResults').innerHTML = ''; saveState(); showToast('已套用今日彈性調整！');
+    };
     container.appendChild(applyBtn);
   }
 
-  function applyDynamicSuggestions() {
-    pendingSuggestions.forEach(sug => {
-      const task = state.tasks.find(t => t.id === sug.taskId);
-      if (!task) return;
-      if (sug.action === 'keep') {
-        task.planDate = TODAY;
-      } else if (sug.action === 'pool') {
-        task.planDate = '';
-      } else if (sug.action === 'move') {
-        task.planDate = sug.targetDate || addDays(TODAY, 1);
-      } else if (sug.action === 'shorten') {
-        const rem = getRemainingMin(task);
-        const keep = Math.max(5, Math.min(rem - 5, Number(sug.keepMin) || Math.round(rem / 2)));
-        const rest = rem - keep;
-        task.estMin = (task.doneMin || 0) + keep;
-        state.tasks.push({
-          ...JSON.parse(JSON.stringify(task)),
-          id: uid(),
-          title: `${task.title}（續）`,
-          estMin: rest,
-          doneMin: 0,
-          completed: false,
-          planDate: sug.targetDate || addDays(TODAY, 1)
-        });
-      }
-    });
-    pendingSuggestions = [];
-    document.getElementById('suggestionResults').innerHTML = '';
-    saveState();
-    showToast('已套用你確認的今日彈性調整！');
-  }
-
-  // ====== Render: Calendar View ======
+  // ====== Calendar View (考試日與複習週同時並存顯示) ======
   function renderCalendarView() {
     document.getElementById('monthLabel').textContent = `${currentCalYear}年 ${currentCalMonth + 1}月`;
     const grid = document.getElementById('calendarGrid');
     grid.innerHTML = '';
-
-    WEEKDAYS.forEach(w => {
-      const h = document.createElement('div');
-      h.className = 'cal-weekday';
-      h.textContent = w;
-      grid.appendChild(h);
-    });
+    WEEKDAYS.forEach(w => { const h = document.createElement('div'); h.className = 'cal-weekday'; h.textContent = w; grid.appendChild(h); });
 
     const firstDay = new Date(currentCalYear, currentCalMonth, 1);
     const startOffset = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
@@ -2208,24 +1090,39 @@
       const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
       const iso = toISODate(d);
       const inMonth = d.getMonth() === currentCalMonth;
-      const examInfo = getExamStatusForDate(iso);
+      const { examsToday, reviewsToday } = getExamInfoForDate(iso);
+      const hasExam = examsToday.length > 0;
+      const hasReview = reviewsToday.length > 0;
 
       const dayEvents = (state.events || []).filter(ev => ev.date === iso);
       const planned = state.tasks.filter(t => t.planDate === iso);
       const dueTasks = state.tasks.filter(t => t.dueDate === iso && t.planDate !== iso);
 
+      let cellStateClass = '';
+      if (hasExam && hasReview) cellStateClass = 'exam-and-review';
+      else if (hasExam) cellStateClass = 'exam-day';
+      else if (hasReview) cellStateClass = 'review-period';
+
       const cell = document.createElement('div');
-      cell.className = `cal-cell ${inMonth ? '' : 'other-month'} ${iso === TODAY ? 'today' : ''} ${examInfo?.type === 'review' ? 'review-period' : ''} ${examInfo?.type === 'exam' ? 'exam-day' : ''}`;
+      cell.className = `cal-cell ${inMonth ? '' : 'other-month'} ${iso === TODAY ? 'today' : ''} ${cellStateClass}`;
       if (iso === selectedCalDate) cell.style.outline = '2px solid var(--sage-dark)';
 
       cell.innerHTML = `
         <div class="cal-date-num">
           <span>${d.getDate()}</span>
-          ${examInfo ? `<span style="font-size:10px;">${examInfo.type === 'exam' ? '🔴' + escapeHtml(examInfo.exam.subject.slice(0, 4)) : '🟡複習'}</span>` : ''}
+          ${hasReview ? `<span style="font-size:10px; color:#8A6428;">🟡複習</span>` : ''}
         </div>
       `;
 
-      // 1. Important Calendar Events
+      // 1. 優先獨立顯示所有當天考試日（不會被複習週吃掉）
+      examsToday.forEach(ex => {
+        const chip = document.createElement('div');
+        chip.className = 'cal-chip exam';
+        chip.textContent = `🔴 考：${ex.subject}`;
+        cell.appendChild(chip);
+      });
+
+      // 2. 顯示重要事項
       dayEvents.slice(0, 2).forEach(ev => {
         const chip = document.createElement('div');
         chip.className = 'cal-chip event';
@@ -2233,7 +1130,7 @@
         cell.appendChild(chip);
       });
 
-      // 2. Planned Tasks
+      // 3. 顯示當日排定任務
       planned.slice(0, 2).forEach(t => {
         const chip = document.createElement('div');
         chip.className = `cal-chip ${t.completed ? 'done' : ''}`;
@@ -2241,7 +1138,7 @@
         cell.appendChild(chip);
       });
 
-      // 3. Due Tasks
+      // 4. 顯示截止任務
       dueTasks.slice(0, 1).forEach(t => {
         const chip = document.createElement('div');
         chip.className = 'cal-chip due';
@@ -2249,42 +1146,48 @@
         cell.appendChild(chip);
       });
 
-      const totalCount = dayEvents.length + planned.length + dueTasks.length;
-      if (totalCount > 3) {
+      const shownCount = examsToday.length + Math.min(2, dayEvents.length) + Math.min(2, planned.length) + Math.min(1, dueTasks.length);
+      const totalCount = examsToday.length + dayEvents.length + planned.length + dueTasks.length;
+      if (totalCount > shownCount) {
         const more = document.createElement('div');
         more.style.cssText = 'font-size:10px; color:var(--text-sub);';
-        more.textContent = `+還有 ${totalCount - 3} 項`;
+        more.textContent = `+還有 ${totalCount - shownCount} 項`;
         cell.appendChild(more);
       }
 
-      cell.onclick = () => {
-        selectedCalDate = iso;
-        renderCalendarView();
-        renderCalSelectedDetail();
-      };
+      cell.onclick = () => { selectedCalDate = iso; renderCalendarView(); renderCalSelectedDetail(); };
       grid.appendChild(cell);
     }
     renderCalSelectedDetail();
   }
 
   function renderCalSelectedDetail() {
-    document.getElementById('calSelectedTitle').textContent = `📅 ${selectedCalDate} 的重要事項與任務`;
+    document.getElementById('calSelectedTitle').textContent = `📅 ${selectedCalDate} 的考試、重要事項與任務`;
     const list = document.getElementById('calDayTaskList');
     list.innerHTML = '';
 
+    const { examsToday, reviewsToday } = getExamInfoForDate(selectedCalDate);
     const dayEvents = (state.events || []).filter(ev => ev.date === selectedCalDate);
     const items = state.tasks.filter(t => t.planDate === selectedCalDate || t.dueDate === selectedCalDate);
 
-    if (!dayEvents.length && !items.length) {
-      list.innerHTML = `<div class="empty-hint">這一天目前沒有重要事項或排定任務，可點右上角按鈕新增</div>`;
+    if (reviewsToday.length) {
+      const banner = document.createElement('div');
+      banner.style.cssText = 'font-size:12.5px; background:var(--warn-bg); color:#8A6428; padding:8px 12px; border-radius:9px; border:1px solid #EED8B8;';
+      banner.textContent = `🟡 此日位於「${reviewsToday.map(r => r.subject).join('、')}」的考前複習期間`;
+      list.appendChild(banner);
+    }
+
+    if (!examsToday.length && !reviewsToday.length && !dayEvents.length && !items.length) {
+      list.innerHTML = `<div class="empty-hint">這一天目前沒有考試、重要事項或排定任務，可點右上角按鈕新增</div>`;
       return;
     }
 
+    examsToday.forEach(ex => list.appendChild(createExamDetailElement(ex)));
     dayEvents.forEach(ev => list.appendChild(createEventElement(ev)));
     items.forEach(t => list.appendChild(createTaskElement(t)));
   }
 
-  // ====== Important Calendar Event Modal ======
+  // ====== Important Event Modal ======
   function openEventModal(ev = null, defaultDate = selectedCalDate || TODAY) {
     document.getElementById('eventModalTitle').textContent = ev ? '✏️ 編輯重要事項' : '📌 新增重要事項';
     document.getElementById('eventId').value = ev ? ev.id : '';
@@ -2298,27 +1201,15 @@
   document.getElementById('eventForm').onsubmit = e => {
     e.preventDefault();
     const id = document.getElementById('eventId').value;
-    const payload = {
-      id: id || uid('ev_'),
-      title: document.getElementById('eventTitle').value.trim(),
-      date: document.getElementById('eventDate').value,
-      tag: document.getElementById('eventTag').value,
-      note: document.getElementById('eventNote').value.trim()
-    };
+    const payload = { id: id || uid('ev_'), title: document.getElementById('eventTitle').value.trim(), date: document.getElementById('eventDate').value, tag: document.getElementById('eventTag').value, note: document.getElementById('eventNote').value.trim() };
     if (!Array.isArray(state.events)) state.events = [];
-    if (id) {
-      const idx = state.events.findIndex(x => x.id === id);
-      if (idx !== -1) state.events[idx] = payload;
-    } else {
-      state.events.push(payload);
-    }
+    if (id) { const idx = state.events.findIndex(x => x.id === id); if (idx !== -1) state.events[idx] = payload; }
+    else state.events.push(payload);
     selectedCalDate = payload.date;
-    closeModal('eventModal');
-    saveState();
-    showToast(id ? '已更新重要事項' : '已新增重要事項');
+    closeModal('eventModal'); saveState(); showToast(id ? '已更新重要事項' : '已新增重要事項');
   };
 
-  // ====== Render: Goals & Exams ======
+  // ====== Goals & Exams ======
   function renderGoalsAndExams() {
     const gList = document.getElementById('goalsList');
     gList.innerHTML = '';
@@ -2331,31 +1222,20 @@
           <button class="icon-btn" style="color:var(--danger-rose);" onclick="deleteGoal('${g.id}')">🗑 刪除</button>
         </div>
         <div class="tier-box">
-          <div class="tier-item ${['min','ideal','stretch'].includes(g.achievedLevel) ? 'reached' : ''}" onclick="setGoalLevel('${g.id}','min')" style="cursor:pointer;">
-            🌱 最低目標<br/><small>${escapeHtml(g.minTarget)}</small>
-          </div>
-          <div class="tier-item ${['ideal','stretch'].includes(g.achievedLevel) ? 'reached' : ''}" onclick="setGoalLevel('${g.id}','ideal')" style="cursor:pointer;">
-            🌿 理想目標<br/><small>${escapeHtml(g.idealTarget)}</small>
-          </div>
-          <div class="tier-item ${g.achievedLevel === 'stretch' ? 'reached' : ''}" onclick="setGoalLevel('${g.id}','stretch')" style="cursor:pointer;">
-            ✨ 額外目標<br/><small>${escapeHtml(g.stretchTarget)}</small>
-          </div>
-        </div>
-        <div style="font-size:11px; color:var(--text-sub); margin-top:6px;">點擊上方階梯可切換本週達成狀態</div>
-      `;
+          <div class="tier-item ${['min','ideal','stretch'].includes(g.achievedLevel) ? 'reached' : ''}" onclick="setGoalLevel('${g.id}','min')" style="cursor:pointer;">🌱 最低目標<br/><small>${escapeHtml(g.minTarget)}</small></div>
+          <div class="tier-item ${['ideal','stretch'].includes(g.achievedLevel) ? 'reached' : ''}" onclick="setGoalLevel('${g.id}','ideal')" style="cursor:pointer;">🌿 理想目標<br/><small>${escapeHtml(g.idealTarget)}</small></div>
+          <div class="tier-item ${g.achievedLevel === 'stretch' ? 'reached' : ''}" onclick="setGoalLevel('${g.id}','stretch')" style="cursor:pointer;">✨ 額外目標<br/><small>${escapeHtml(g.stretchTarget)}</small></div>
+        </div>`;
       gList.appendChild(box);
     });
 
     const eList = document.getElementById('examsList');
     eList.innerHTML = '';
-    if (!state.exams.length) {
-      eList.innerHTML = `<div class="empty-hint">尚未設定考試，點擊右上角「+ 新增考試」開始規劃</div>`;
-    }
+    if (!state.exams.length) eList.innerHTML = `<div class="empty-hint">尚未設定考試，點擊右上角「+ 新增考試」開始規劃</div>`;
     state.exams.forEach(ex => {
       const daysLeft = diffDays(TODAY, ex.examDate);
       const relatedTasks = state.tasks.filter(t => ex.category && t.category === ex.category && !t.completed);
       const remMin = relatedTasks.reduce((s, t) => s + getRemainingMin(t), 0);
-
       const box = document.createElement('div');
       box.className = 'suggestion-card';
       box.innerHTML = `
@@ -2370,30 +1250,14 @@
           距離考試還有 <strong>${daysLeft} 天</strong>｜考前複習期：<strong>${ex.reviewWeeks} 週</strong><br/>
           相關科目（${escapeHtml(ex.category || '未指定')}）尚餘待辦：<strong>${remMin} 分鐘</strong>
           ${daysLeft > 0 && remMin > 0 ? `（平均每日約需 ${Math.ceil(remMin / daysLeft)} 分鐘）` : ''}
-        </div>
-      `;
+        </div>`;
       eList.appendChild(box);
     });
   }
 
-  window.setGoalLevel = (id, lvl) => {
-    const g = state.goals.find(x => x.id === id);
-    if (g) {
-      g.achievedLevel = g.achievedLevel === lvl ? '' : lvl;
-      saveState();
-    }
-  };
-  window.deleteGoal = id => {
-    state.goals = state.goals.filter(x => x.id !== id);
-    saveState();
-  };
-  window.deleteExam = id => {
-    if (confirm('確定要刪除這筆考試設定嗎？')) {
-      state.exams = state.exams.filter(x => x.id !== id);
-      saveState();
-      showToast('已刪除考試');
-    }
-  };
+  window.setGoalLevel = (id, lvl) => { const g = state.goals.find(x => x.id === id); if (g) { g.achievedLevel = g.achievedLevel === lvl ? '' : lvl; saveState(); } };
+  window.deleteGoal = id => { state.goals = state.goals.filter(x => x.id !== id); saveState(); };
+  window.deleteExam = id => { if (confirm('確定要刪除這筆考試設定嗎？')) { state.exams = state.exams.filter(x => x.id !== id); saveState(); showToast('已刪除考試'); } };
 
   window.openExamModal = (examId = null) => {
     const ex = examId ? state.exams.find(x => x.id === examId) : null;
@@ -2405,33 +1269,20 @@
     document.getElementById('examCategory').value = ex ? (ex.category || '') : '';
     openModal('examModal');
   };
-
   document.getElementById('btnNewExam').onclick = () => openExamModal(null);
 
   document.getElementById('examForm').onsubmit = e => {
     e.preventDefault();
     const id = document.getElementById('examId').value;
-    const payload = {
-      id: id || uid('e_'),
-      subject: document.getElementById('examSubject').value.trim(),
-      examDate: document.getElementById('examDateInput').value,
-      reviewWeeks: Math.max(0, Number(document.getElementById('examReviewWeeks').value) || 0),
-      category: document.getElementById('examCategory').value.trim()
-    };
-    if (id) {
-      const idx = state.exams.findIndex(x => x.id === id);
-      if (idx !== -1) state.exams[idx] = payload;
-    } else {
-      state.exams.push(payload);
-    }
-    closeModal('examModal');
-    saveState();
-    showToast(id ? '已更新考試設定' : '已新增考試');
+    const payload = { id: id || uid('e_'), subject: document.getElementById('examSubject').value.trim(), examDate: document.getElementById('examDateInput').value, reviewWeeks: Math.max(0, Number(document.getElementById('examReviewWeeks').value) || 0), category: document.getElementById('examCategory').value.trim() };
+    if (id) { const idx = state.exams.findIndex(x => x.id === id); if (idx !== -1) state.exams[idx] = payload; }
+    else state.exams.push(payload);
+    selectedCalDate = payload.examDate;
+    closeModal('examModal'); saveState(); showToast(id ? '已更新考試設定' : '已新增考試');
   };
 
   document.getElementById('btnNewGoal').onclick = () => {
-    const title = prompt('輸入本週彈性目標名稱（例如：每週英文聽力與閱讀）：');
-    if (!title) return;
+    const title = prompt('輸入本週彈性目標名稱：'); if (!title) return;
     const minTarget = prompt('最低目標（狀態不好也能達成的底線）：', '完成 1 回練習') || '完成基本進度';
     const idealTarget = prompt('理想目標（正常步調）：', '完成 3 回練習') || '完成理想進度';
     const stretchTarget = prompt('額外目標（精神超好時）：', '完成 5 回練習') || '完成額外挑戰';
@@ -2459,13 +1310,10 @@
     depSel.innerHTML = '<option value="">無前置任務</option>';
     state.tasks.forEach(t => {
       if (task && t.id === task.id) return;
-      const opt = document.createElement('option');
-      opt.value = t.id;
-      opt.textContent = `${t.title}${t.completed ? '（已完成）' : ''}`;
+      const opt = document.createElement('option'); opt.value = t.id; opt.textContent = `${t.title}${t.completed ? '（已完成）' : ''}`;
       if (task && task.dependencyId === t.id) opt.selected = true;
       depSel.appendChild(opt);
     });
-
     openModal('taskModal');
   }
 
@@ -2473,41 +1321,13 @@
     e.preventDefault();
     const id = document.getElementById('taskId').value;
     const depId = document.getElementById('taskDep').value;
-    if (id && depId && hasCircularDependency(id, depId)) {
-      alert('偵測到循環依賴（前置任務不能互相鎖定），請重新選擇前置任務！');
-      return;
-    }
-
+    if (id && depId && hasCircularDependency(id, depId)) { alert('偵測到循環依賴，請重新選擇前置任務！'); return; }
     const estMin = Math.max(5, Number(document.getElementById('taskEst').value) || 60);
     const doneMin = Math.max(0, Math.min(estMin, Number(document.getElementById('taskDoneMin').value) || 0));
-
-    const payload = {
-      id: id || uid(),
-      title: document.getElementById('taskTitle').value.trim(),
-      category: document.getElementById('taskCategory').value.trim(),
-      priority: document.getElementById('taskPriority').value,
-      estMin,
-      doneMin,
-      completed: doneMin >= estMin,
-      startDate: document.getElementById('taskStartDate').value,
-      planDate: document.getElementById('taskPlanDate').value,
-      dueDate: document.getElementById('taskDueDate').value,
-      remindDays: Number(document.getElementById('taskRemindDays').value) || 0,
-      lockState: document.getElementById('taskLock').value,
-      dependencyId: depId,
-      notes: document.getElementById('taskNotes').value.trim()
-    };
-
-    if (id) {
-      const idx = state.tasks.findIndex(t => t.id === id);
-      if (idx !== -1) state.tasks[idx] = { ...state.tasks[idx], ...payload };
-    } else {
-      state.tasks.push(payload);
-    }
-
-    closeModal('taskModal');
-    saveState();
-    showToast(id ? '已更新任務' : '已新增任務');
+    const payload = { id: id || uid(), title: document.getElementById('taskTitle').value.trim(), category: document.getElementById('taskCategory').value.trim(), priority: document.getElementById('taskPriority').value, estMin, doneMin, completed: doneMin >= estMin, startDate: document.getElementById('taskStartDate').value, planDate: document.getElementById('taskPlanDate').value, dueDate: document.getElementById('taskDueDate').value, remindDays: Number(document.getElementById('taskRemindDays').value) || 0, lockState: document.getElementById('taskLock').value, dependencyId: depId, notes: document.getElementById('taskNotes').value.trim() };
+    if (id) { const idx = state.tasks.findIndex(t => t.id === id); if (idx !== -1) state.tasks[idx] = { ...state.tasks[idx], ...payload }; }
+    else state.tasks.push(payload);
+    closeModal('taskModal'); saveState(); showToast(id ? '已更新任務' : '已新增任務');
   };
 
   // ====== Settings & Backup ======
@@ -2516,44 +1336,31 @@
     document.getElementById('setBufferPct').value = state.settings.bufferPercent;
     openModal('settingsModal');
   };
-
   document.getElementById('btnSaveSettings').onclick = () => {
     state.settings.dailyCapacityMin = Math.max(30, Number(document.getElementById('setDailyCap').value) || 240);
     state.settings.bufferPercent = Math.max(0, Math.min(70, Number(document.getElementById('setBufferPct').value) || 30));
-    closeModal('settingsModal');
-    saveState();
-    showToast('已更新每日負荷設定');
+    closeModal('settingsModal'); saveState(); showToast('已更新每日負荷設定');
   };
-
   document.getElementById('btnExportJson').onclick = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `my-pace-backup-${TODAY}.json`;
-    a.click();
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+    a.download = `my-pace-backup-${TODAY}.json`; a.click();
   };
-
   document.getElementById('importJsonInput').onchange = e => {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
       try {
         const imported = JSON.parse(ev.target.result);
         if (!Array.isArray(imported.tasks)) throw new Error('格式錯誤');
         if (!Array.isArray(imported.events)) imported.events = [];
-        state = imported;
-        closeModal('settingsModal');
-        saveState();
-        showToast('已成功匯入還原備份資料！');
-      } catch (err) {
-        alert('JSON 檔案格式不正確，無法匯入。');
-      }
+        state = imported; closeModal('settingsModal'); saveState(); showToast('已成功匯入還原備份資料！');
+      } catch (err) { alert('JSON 檔案格式不正確，無法匯入。'); }
     };
     reader.readAsText(file);
   };
 
-  // ====== Navigation & Global Events ======
+  // ====== Navigation & Events ======
   document.querySelectorAll('.nav-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -2567,17 +1374,8 @@
   document.getElementById('prevWeek').onclick = () => { currentWeekMonday = addDays(currentWeekMonday, -7); renderWeekView(); };
   document.getElementById('nextWeek').onclick = () => { currentWeekMonday = addDays(currentWeekMonday, 7); renderWeekView(); };
   document.getElementById('thisWeek').onclick = () => { currentWeekMonday = THIS_MONDAY; renderWeekView(); };
-
-  document.getElementById('prevMonth').onclick = () => {
-    currentCalMonth--;
-    if (currentCalMonth < 0) { currentCalMonth = 11; currentCalYear--; }
-    renderCalendarView();
-  };
-  document.getElementById('nextMonth').onclick = () => {
-    currentCalMonth++;
-    if (currentCalMonth > 11) { currentCalMonth = 0; currentCalYear++; }
-    renderCalendarView();
-  };
+  document.getElementById('prevMonth').onclick = () => { currentCalMonth--; if (currentCalMonth < 0) { currentCalMonth = 11; currentCalYear--; } renderCalendarView(); };
+  document.getElementById('nextMonth').onclick = () => { currentCalMonth++; if (currentCalMonth > 11) { currentCalMonth = 0; currentCalYear++; } renderCalendarView(); };
 
   document.getElementById('btnNewTask').onclick = () => openTaskModal(null, TODAY);
   document.getElementById('btnAddOnCalDate').onclick = () => openTaskModal(null, selectedCalDate);
@@ -2586,17 +1384,9 @@
 
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-  function escapeHtml(str) {
-    return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
-  }
+  function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s])); }
 
-  function renderAll() {
-    renderWeekView();
-    renderTodayView();
-    renderCalendarView();
-    renderGoalsAndExams();
-  }
-
+  function renderAll() { renderWeekView(); renderTodayView(); renderCalendarView(); renderGoalsAndExams(); }
   renderAll();
 </script>
 </body>
