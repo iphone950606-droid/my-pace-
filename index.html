@@ -16,51 +16,52 @@
       --radius-lg: 16px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg-paper); color: var(--text-main); line-height: 1.5; padding-bottom: 76px; }
-    header { background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; padding: 12px 16px; }
-    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo { width: 34px; height: 34px; border-radius: 10px; background: var(--sage-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
-    .brand-title { font-size: 18px; font-weight: 700; margin: 0; }
-    .brand-sub { font-size: 12px; color: var(--text-sub); display: block; }
-    .nav-tabs { display: flex; gap: 6px; background: var(--bg-muted); padding: 4px; border-radius: 12px; }
-    .nav-tab { border: none; background: transparent; color: var(--text-sub); padding: 7px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg-paper); color: var(--text-main); line-height: 1.5; padding-bottom: 76px; }
+    
+    header { background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; padding: 10px 14px; }
+    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 9px; background: var(--sage-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+    .brand-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .brand-sub { font-size: 11.5px; color: var(--text-sub); display: block; }
+    .nav-tabs { display: flex; gap: 4px; background: var(--bg-muted); padding: 4px; border-radius: 12px; }
+    .nav-tab { border: none; background: transparent; color: var(--text-sub); padding: 7px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
     .nav-tab.active { background: var(--bg-card); color: var(--sage-dark); box-shadow: var(--shadow-sm); }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .sync-badge { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: var(--bg-muted); color: var(--text-sub); font-weight: 600; cursor: pointer; border: 1px solid var(--border-color); }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sync-badge { font-size: 11.5px; padding: 4px 9px; border-radius: 20px; background: var(--bg-muted); color: var(--text-sub); font-weight: 600; cursor: pointer; border: 1px solid var(--border-color); white-space: nowrap; }
     .sync-badge.online { background: var(--sage-soft); color: var(--sage-dark); border-color: #C7DDD0; }
     .sync-badge.syncing { background: var(--warn-bg); color: #9A6620; border-color: #EED8B8; }
     .sync-badge.error { background: var(--danger-bg); color: var(--danger-rose); border-color: #EBC8C8; }
-    .btn { border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; }
+
+    .btn { border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; white-space: nowrap; }
     .btn:hover { border-color: var(--sage-primary); background: var(--sage-soft); }
     .btn-primary { background: var(--sage-primary); color: #fff; border-color: var(--sage-primary); }
     .btn-primary:hover { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; }
     .btn-event { background: var(--event-bg); color: var(--event-plum); border-color: #DCD2E6; }
     .btn-event:hover { background: #E8E0F0; border-color: var(--event-plum); }
-    .btn-sm { padding: 4px 8px; font-size: 12px; border-radius: 7px; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
     .btn-ghost { border-color: transparent; background: transparent; color: var(--text-sub); }
     .btn-ghost:hover { background: var(--bg-muted); color: var(--text-main); }
-    main { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
+
+    main { max-width: 1180px; margin: 14px auto; padding: 0 12px; }
     .view-section { display: none; }
     .view-section.active { display: block; }
-    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; background: var(--bg-card); padding: 12px 16px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
-    .week-nav { display: flex; align-items: center; gap: 10px; }
-    .week-label { font-size: 16px; font-weight: 700; min-width: 175px; text-align: center; }
-    .summary-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; background: var(--bg-card); padding: 12px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
+    .week-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .week-label { font-size: 15px; font-weight: 700; min-width: 145px; text-align: center; }
+    .summary-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pill { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: var(--sage-soft); color: var(--sage-dark); font-weight: 600; }
     .pill-warn { background: var(--warn-bg); color: #A66E24; }
-    .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 720px) {
-      .week-grid { grid-template-columns: 1fr; }
-      .nav-tabs { width: 100%; justify-content: space-between; }
-      .nav-tab { flex: 1; text-align: center; padding: 7px 6px; font-size: 13px; }
-    }
-    .day-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 14px; min-height: 215px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+
+    .week-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .day-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 14px; min-height: 200px; min-width: 0; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: all 0.2s; }
     .day-card.today { border: 2px solid var(--sage-primary); background: #FCFDFB; }
     .day-card.pool-card { background: var(--bg-pool); border-style: dashed; border-width: 1.5px; }
     .day-card.drag-over { border-color: var(--sage-primary); background: var(--sage-soft); box-shadow: var(--shadow-md); }
-    .day-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
-    .day-title-group { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .day-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .day-title-group { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-width: 0; }
     .day-name { font-size: 15px; font-weight: 700; }
     .day-date { font-size: 12px; color: var(--text-sub); }
     .today-badge { font-size: 11px; background: var(--sage-primary); color: #fff; padding: 1px 7px; border-radius: 10px; font-weight: 600; }
@@ -68,14 +69,15 @@
     .review-badge { font-size: 11px; background: var(--warn-bg); color: #9A6620; border: 1px solid #EED8B8; padding: 1px 7px; border-radius: 10px; font-weight: 600; }
     .day-events-strip { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
     .event-pill-mini { font-size: 11px; background: var(--event-bg); color: var(--event-plum); border: 1px solid #DCD2E6; padding: 1px 7px; border-radius: 6px; font-weight: 600; }
-    .workload-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-sub); margin-bottom: 6px; }
+    .workload-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--text-sub); margin-bottom: 6px; flex-wrap: wrap; }
     .progress-track { width: 100%; height: 6px; background: var(--bg-muted); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
     .progress-fill { height: 100%; background: var(--sage-primary); border-radius: 99px; transition: width 0.3s ease; }
     .progress-fill.warn { background: var(--warn-amber); }
     .progress-fill.over { background: var(--danger-rose); }
-    .task-list { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 80px; }
-    .empty-hint { text-align: center; color: var(--text-light); font-size: 12px; padding: 22px 8px; }
-    .task-item { background: var(--bg-paper); border: 1px solid var(--border-color); border-left: 4px solid var(--sage-primary); border-radius: 10px; padding: 9px 11px; cursor: grab; transition: transform 0.15s, box-shadow 0.15s; }
+
+    .task-list { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 70px; min-width: 0; }
+    .empty-hint { text-align: center; color: var(--text-light); font-size: 12px; padding: 20px 8px; }
+    .task-item { background: var(--bg-paper); border: 1px solid var(--border-color); border-left: 4px solid var(--sage-primary); border-radius: 10px; padding: 9px 11px; cursor: grab; transition: transform 0.15s, box-shadow 0.15s; min-width: 0; }
     .task-item:hover { box-shadow: var(--shadow-sm); background: #FFFFFF; }
     .task-item.completed { opacity: 0.65; border-left-color: #A8B5AD; background: #F4F3EF; }
     .task-item.completed .task-title { text-decoration: line-through; color: var(--text-sub); }
@@ -97,53 +99,74 @@
     .task-mini-bar { width: 100%; height: 4px; background: #E2DFD7; border-radius: 4px; margin-top: 6px; overflow: hidden; }
     .task-mini-fill { height: 100%; background: var(--sage-primary); }
     .task-actions { display: flex; gap: 4px; margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border-color); flex-wrap: wrap; }
-    .icon-btn { border: none; background: transparent; color: var(--text-sub); font-size: 11.5px; padding: 2px 6px; border-radius: 5px; cursor: pointer; }
+    .icon-btn { border: none; background: transparent; color: var(--text-sub); font-size: 11.5px; padding: 3px 6px; border-radius: 5px; cursor: pointer; }
     .icon-btn:hover { background: var(--sage-soft); color: var(--sage-dark); }
-    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .cal-weekday { text-align: center; font-size: 12px; font-weight: 700; color: var(--text-sub); padding: 6px 0; }
-    .cal-cell { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; min-height: 112px; padding: 6px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; transition: border-color 0.15s; }
+
+    /* Calendar Grid - Fixed for narrow screens */
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; }
+    .cal-weekday { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--text-sub); padding: 4px 0; overflow: hidden; }
+    .cal-cell { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; min-height: 98px; min-width: 0; padding: 5px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: border-color 0.15s; overflow: hidden; }
     .cal-cell:hover { border-color: var(--sage-primary); }
     .cal-cell.other-month { opacity: 0.45; background: var(--bg-muted); }
     .cal-cell.today { border: 2px solid var(--sage-primary); }
     .cal-cell.review-period { background: #FCF9F2; }
     .cal-cell.exam-day { background: #FFF7F7; border-color: #E5B4B4; }
     .cal-cell.exam-and-review { background: linear-gradient(135deg, #FCF9F2 45%, #FFF5F5 55%); border-color: #E5B4B4; }
-    .cal-date-num { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 2px; flex-wrap: wrap; }
-    .cal-chip { font-size: 11px; padding: 2px 5px; border-radius: 5px; background: var(--sage-soft); color: var(--sage-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-date-num { font-size: 11.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 1px; }
+    .cal-chip { font-size: 10.5px; padding: 1px 4px; border-radius: 4px; background: var(--sage-soft); color: var(--sage-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; }
     .cal-chip.exam { background: var(--danger-bg); color: var(--danger-rose); border: 1px solid #EBC8C8; font-weight: 700; }
     .cal-chip.due { background: var(--danger-bg); color: var(--danger-rose); font-weight: 600; }
     .cal-chip.event { background: var(--event-bg); color: var(--event-plum); font-weight: 600; }
     .cal-chip.done { text-decoration: line-through; opacity: 0.6; }
-    @media (max-width: 720px) { .cal-cell { min-height: 78px; padding: 4px; } .cal-chip { font-size: 10px; padding: 1px 3px; } }
-    .today-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
-    @media (max-width: 820px) { .today-layout { grid-template-columns: 1fr; } }
-    .panel-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm); }
-    .panel-title { font-size: 16px; font-weight: 700; margin: 0 0 12px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .condition-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
-    .cond-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-paper); text-align: left; cursor: pointer; font-size: 13px; }
+
+    .today-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; }
+    .panel-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); min-width: 0; }
+    .panel-title { font-size: 15.5px; font-weight: 700; margin: 0 0 12px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .condition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .cond-btn { padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-paper); text-align: left; cursor: pointer; font-size: 12.5px; }
     .cond-btn.active { border-color: var(--sage-primary); background: var(--sage-soft); font-weight: 700; color: var(--sage-dark); }
     .suggestion-card { background: var(--bg-paper); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .suggestion-reason { font-size: 12px; color: var(--sage-dark); background: var(--sage-soft); padding: 4px 8px; border-radius: 6px; margin: 6px 0; display: inline-block; }
-    .goals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    @media (max-width: 780px) { .goals-grid { grid-template-columns: 1fr; } }
-    .tier-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .tier-item { background: var(--bg-paper); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px; text-align: center; font-size: 12px; }
+    .goals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .tier-box { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+    .tier-item { background: var(--bg-paper); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 5px; text-align: center; font-size: 11.5px; word-break: break-word; }
     .tier-item.reached { background: var(--sage-soft); border-color: var(--sage-primary); color: var(--sage-dark); font-weight: 700; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(35,42,38,0.45); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(35,42,38,0.45); display: none; align-items: center; justify-content: center; z-index: 999; padding: 12px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--bg-card); border-radius: var(--radius-lg); width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: var(--shadow-md); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
-    .modal-title { font-size: 17px; font-weight: 700; margin: 0; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .modal { background: var(--bg-card); border-radius: var(--radius-lg); width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; padding: 16px; box-shadow: var(--shadow-md); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
     .form-group.full { grid-column: 1 / -1; }
-    label { font-size: 12.5px; font-weight: 600; color: var(--text-sub); }
-    input, select, textarea { padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; font-family: inherit; background: #FDFDFB; color: var(--text-main); }
+    label { font-size: 12px; font-weight: 600; color: var(--text-sub); }
+    input, select, textarea { width: 100%; max-width: 100%; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; font-family: inherit; background: #FDFDFB; color: var(--text-main); }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sage-primary); background: #FFF; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2F3632; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13.5px; display: none; align-items: center; gap: 12px; box-shadow: var(--shadow-md); z-index: 1200; max-width: 92vw; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #2F3632; color: #fff; padding: 10px 14px; border-radius: 12px; font-size: 13px; display: none; align-items: center; gap: 10px; box-shadow: var(--shadow-md); z-index: 1200; max-width: 92vw; }
     .toast.show { display: flex; }
-    .toast-undo { background: var(--sage-primary); color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .toast-undo { background: var(--sage-primary); color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+    /* Mobile Responsive Overrides */
+    @media (max-width: 768px) {
+      header { position: static; padding: 10px 12px; }
+      .brand-sub { display: none; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .nav-tabs { width: 100%; justify-content: space-between; }
+      .nav-tab { flex: 1; text-align: center; padding: 7px 4px; font-size: 13px; }
+      .week-grid, .today-layout, .goals-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .week-nav { width: 100%; justify-content: space-between; }
+      .week-label { min-width: auto; font-size: 14px; flex: 1; }
+      .cal-grid { gap: 2px; }
+      .cal-cell { min-height: 68px; padding: 3px 2px; border-radius: 6px; }
+      .cal-date-num { font-size: 11px; flex-direction: column; align-items: flex-start; }
+      .cal-review-tag { font-size: 9px !important; line-height: 1.1; }
+      .cal-chip { font-size: 9.5px; padding: 1px 2px; }
+      .tier-box { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -156,18 +179,18 @@
         <span class="brand-sub">長期有方向・週計畫有目標・每日有彈性</span>
       </div>
     </div>
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-view="week">週計畫</button>
-      <button class="nav-tab" data-view="today">今日計畫</button>
-      <button class="nav-tab" data-view="calendar">月曆</button>
-      <button class="nav-tab" data-view="goals">目標與考試</button>
-    </nav>
     <div class="header-actions">
       <span class="sync-badge" id="syncStatusBadge" title="點擊設定雲端同步">☁️ 僅本機儲存</span>
       <button class="btn btn-sm" id="btnUndo" title="復原上一步">↩ 復原</button>
       <button class="btn btn-sm" id="btnSettings" title="雲端同步與備份設定">⚙ 設定 / 同步</button>
       <button class="btn btn-primary btn-sm" id="btnNewTask">+ 新增任務</button>
     </div>
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="week">週計畫</button>
+      <button class="nav-tab" data-view="today">今日計畫</button>
+      <button class="nav-tab" data-view="calendar">月曆</button>
+      <button class="nav-tab" data-view="goals">目標與考試</button>
+    </nav>
   </div>
 </header>
 
@@ -175,10 +198,10 @@
   <section id="view-week" class="view-section active">
     <div class="toolbar">
       <div class="week-nav">
-        <button class="btn btn-sm" id="prevWeek">◀ 上一週</button>
+        <button class="btn btn-sm" id="prevWeek">◀ 上週</button>
         <div class="week-label" id="weekRangeLabel"></div>
-        <button class="btn btn-sm" id="nextWeek">下一週 ▶</button>
-        <button class="btn btn-ghost btn-sm" id="thisWeek">回到本週</button>
+        <button class="btn btn-sm" id="nextWeek">下週 ▶</button>
+        <button class="btn btn-ghost btn-sm" id="thisWeek">本週</button>
       </div>
       <div class="summary-pills" id="weekSummaryPills"></div>
     </div>
@@ -189,8 +212,8 @@
     <div class="today-layout">
       <div class="panel-card">
         <div class="panel-title">
-          <span>🌿 今日執行清單（<span id="todayDateLabel"></span>）</span>
-          <button class="btn btn-primary btn-sm" id="btnOpenDynamic">✨ 動態調整今日計畫</button>
+          <span>🌿 今日清單（<span id="todayDateLabel"></span>）</span>
+          <button class="btn btn-primary btn-sm" id="btnOpenDynamic">✨ 動態調整</button>
         </div>
         <div id="todayWorkloadSummary" style="margin-bottom:12px;"></div>
         <div class="task-list" id="todayTaskList"></div>
@@ -231,14 +254,14 @@
     <div class="panel-card">
       <div class="cal-header">
         <div class="week-nav">
-          <button class="btn btn-sm" id="prevMonth">◀ 上個月</button>
+          <button class="btn btn-sm" id="prevMonth">◀ 上月</button>
           <div class="week-label" id="monthLabel"></div>
-          <button class="btn btn-sm" id="nextMonth">下個月 ▶</button>
+          <button class="btn btn-sm" id="nextMonth">下月 ▶</button>
         </div>
         <div class="summary-pills">
-          <span class="pill" style="background:var(--event-bg); color:var(--event-plum);">📌 重要事項</span>
-          <span class="pill" style="background:#FCF9F2; color:#8A6428;">🟡 考前複習期</span>
-          <span class="pill" style="background:var(--danger-bg); color:var(--danger-rose);">🔴 考試日 / 截止</span>
+          <span class="pill" style="background:var(--event-bg); color:var(--event-plum);">📌 事項</span>
+          <span class="pill" style="background:#FCF9F2; color:#8A6428;">🟡 複習</span>
+          <span class="pill" style="background:var(--danger-bg); color:var(--danger-rose);">🔴 考試/截止</span>
           <button class="btn btn-event btn-sm" id="btnTopNewEvent">+ 新增重要事項</button>
         </div>
       </div>
@@ -247,9 +270,9 @@
     <div class="panel-card" style="margin-top:14px;" id="calDayDetail">
       <div class="panel-title">
         <span id="calSelectedTitle">點選上方日期查看或安排任務</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-event btn-sm" id="btnAddEventOnCalDate">+ 新增重要事項</button>
-          <button class="btn btn-primary btn-sm" id="btnAddOnCalDate">+ 新增待辦任務</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-event btn-sm" id="btnAddEventOnCalDate">+ 重要事項</button>
+          <button class="btn btn-primary btn-sm" id="btnAddOnCalDate">+ 待辦任務</button>
         </div>
       </div>
       <div class="task-list" id="calDayTaskList"></div>
@@ -260,7 +283,7 @@
     <div class="goals-grid">
       <div class="panel-card">
         <div class="panel-title">
-          <span>🎯 三階彈性週目標（避免全有或全無）</span>
+          <span>🎯 三階彈性週目標</span>
           <button class="btn btn-primary btn-sm" id="btnNewGoal">+ 新增目標</button>
         </div>
         <p style="font-size:12.5px; color:var(--text-sub); margin-top:0;">
@@ -458,15 +481,15 @@
       </p>
       <div class="form-group">
         <label for="syncRoomId">1. 你的專屬同步暗號（Sync ID，電腦與手機填一樣）</label>
-        <input type="text" id="syncRoomId" placeholder="例如：mypace-jw-2026（建議取複雜一點避免撞名）" />
+        <input type="text" id="syncRoomId" placeholder="例如：mypace-jw-2026" />
       </div>
       <div class="form-group">
-        <label for="firebaseConfigText">2. Firebase Config 貼上區（從 Firebase 後台複製整段貼上）</label>
+        <label for="firebaseConfigText">2. Firebase Config 貼上區</label>
         <textarea id="firebaseConfigText" rows="4" placeholder='貼上包含 apiKey、authDomain、projectId 的那一段程式碼即可'></textarea>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-sm" id="btnDisconnectCloud">中斷雲端連線</button>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="btnForcePushCloud">⬆ 立即上傳覆蓋雲端</button>
           <button type="button" class="btn btn-primary btn-sm" id="btnConnectCloud">🔗 連線並開啟同步</button>
         </div>
@@ -504,7 +527,6 @@
   <button class="toast-undo" id="toastUndoBtn">復原</button>
 </div>
 
-<!-- Firebase Compat SDK for zero-build static HTML cloud sync -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
@@ -512,6 +534,7 @@
   const STORAGE_KEY = 'my_pace_app_v1';
   const CLOUD_CFG_KEY = 'my_pace_cloud_cfg_v1';
   const WEEKDAYS = ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'];
+  const WEEKDAYS_SHORT = ['一', '二', '三', '四', '五', '六', '日'];
 
   function toISODate(d) {
     const dt = new Date(d);
@@ -569,7 +592,7 @@
   let selectedCalDate = TODAY;
   let pendingSuggestions = [];
 
-  // ====== Cloud Sync Engine (Firebase Firestore) ======
+  // ====== Cloud Sync Engine ======
   let db = null;
   let unsubCloud = null;
   let currentRoomId = '';
@@ -605,17 +628,12 @@
   function initCloudSyncFromStorage() {
     try {
       const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || 'null');
-      if (saved && saved.roomId && saved.config) {
-        connectFirebase(saved.roomId, saved.config, false);
-      }
+      if (saved && saved.roomId && saved.config) connectFirebase(saved.roomId, saved.config, false);
     } catch (e) {}
   }
 
   function connectFirebase(roomId, config, pushLocalFirst = false) {
-    if (!window.firebase) {
-      setSyncBadge('error', '⚠️ 雲端套件未載入');
-      return;
-    }
+    if (!window.firebase) { setSyncBadge('error', '⚠️ 雲端套件未載入'); return; }
     try {
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       const appName = 'mypace_' + config.projectId;
@@ -623,15 +641,13 @@
       if (!app) app = firebase.initializeApp(config, appName);
       db = firebase.firestore(app);
       currentRoomId = roomId.trim();
-      setSyncBadge('syncing', '🔄 雲端連線中...');
+      setSyncBadge('syncing', '🔄 連線中...');
 
       const docRef = db.collection('mypace_rooms').doc(currentRoomId);
       unsubCloud = docRef.onSnapshot(snap => {
         setSyncBadge('online', `☁️ 已同步 (${currentRoomId})`);
         if (!snap.exists) {
-          if (state.tasks && state.tasks.length) {
-            pushStateToCloud();
-          }
+          if (state.tasks && state.tasks.length) pushStateToCloud();
           return;
         }
         const remote = snap.data();
@@ -649,7 +665,7 @@
         }
       }, err => {
         console.error(err);
-        setSyncBadge('error', '⚠️ 雲端權限或設定錯誤');
+        setSyncBadge('error', '⚠️ 權限或設定錯誤');
       });
     } catch (e) {
       console.error(e);
@@ -659,7 +675,7 @@
 
   function pushStateToCloud() {
     if (!db || !currentRoomId || isApplyingRemote) return;
-    setSyncBadge('syncing', '🔄 同步上傳中...');
+    setSyncBadge('syncing', '🔄 同步中...');
     db.collection('mypace_rooms').doc(currentRoomId).set({
       updatedAt: state.updatedAt || Date.now(),
       payload: JSON.stringify(state)
@@ -794,7 +810,7 @@
     const grid = document.getElementById('weekGrid');
     grid.innerHTML = '';
     const endSunday = addDays(currentWeekMonday, 6);
-    document.getElementById('weekRangeLabel').textContent = `${currentWeekMonday.replaceAll('-', '/')} - ${formatShortDate(endSunday)}`;
+    document.getElementById('weekRangeLabel').textContent = `${formatShortDate(currentWeekMonday)} - ${formatShortDate(endSunday)}`;
 
     const recLimit = getRecommendedDailyLimit();
     let weekTotalMin = 0, weekDoneMin = 0, overloadDays = 0;
@@ -834,15 +850,15 @@
         </div>
         ${dayEvents.length ? `<div class="day-events-strip">${dayEvents.map(ev => `<span class="event-pill-mini">📌 ${escapeHtml(ev.title)}</span>`).join('')}</div>` : ''}
         <div class="workload-row">
-          <span>待辦負荷：<strong>${totalRemaining}</strong> / 建議 ${recLimit} 分鐘</span>
-          <span>${totalRemaining > recLimit ? '⚠️ 略滿，建議留白' : '🌿 步調舒適'}</span>
+          <span>待辦：<strong>${totalRemaining}</strong> / 建議 ${recLimit} 分鐘</span>
+          <span>${totalRemaining > recLimit ? '⚠️ 略滿' : '🌿 步調舒適'}</span>
         </div>
         <div class="progress-track"><div class="progress-fill ${fillClass}" style="width:${pct}%"></div></div>
         <div class="task-list"></div>
       `;
 
       const listEl = card.querySelector('.task-list');
-      if (!tasks.length) listEl.innerHTML = `<div class="empty-hint">保留彈性空白，或從任務池拖曳任務至此</div>`;
+      if (!tasks.length) listEl.innerHTML = `<div class="empty-hint">保留彈性空白，或從任務池安排任務</div>`;
       else tasks.forEach(task => listEl.appendChild(createTaskElement(task)));
       grid.appendChild(card);
     }
@@ -856,11 +872,11 @@
       <div class="day-header">
         <div class="day-title-group">
           <span class="day-name">🧺 待分配任務池</span>
-          <span class="day-date">${poolTasks.length} 項彈性待辦</span>
+          <span class="day-date">${poolTasks.length} 項待辦</span>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openTaskModal(null, '')">+ 放入池中</button>
       </div>
-      <div class="workload-row"><span>尚未指定日期的任務，隨時拖曳至左側日期</span></div>
+      <div class="workload-row"><span>尚未指定日期的任務，可隨時指派日期</span></div>
       <div class="task-list"></div>
     `;
     const poolList = poolCard.querySelector('.task-list');
@@ -871,7 +887,7 @@
     document.getElementById('weekSummaryPills').innerHTML = `
       <span class="pill">本週總排程：${Math.round(weekTotalMin / 60 * 10) / 10} 小時</span>
       <span class="pill">已完成：${Math.round(weekDoneMin / 60 * 10) / 10} 小時</span>
-      ${overloadDays > 0 ? `<span class="pill pill-warn">⚠️ 有 ${overloadDays} 天超過建議負荷</span>` : '<span class="pill">✨ 全週保留 30% 緩衝</span>'}
+      ${overloadDays > 0 ? `<span class="pill pill-warn">⚠️ ${overloadDays} 天超負荷</span>` : '<span class="pill">✨ 保留 30% 緩衝</span>'}
     `;
   }
 
@@ -896,7 +912,7 @@
           <div class="task-title">${escapeHtml(task.title)}</div>
           <div class="task-meta">
             ${task.category ? `<span class="tag tag-cat">${escapeHtml(task.category)}</span>` : ''}
-            <span class="tag">⏱ 剩 ${rem}m / 共 ${task.estMin}m (${pct}%)</span>
+            <span class="tag">⏱ 剩 ${rem}m / ${task.estMin}m (${pct}%)</span>
             ${task.dueDate ? `<span class="tag ${dueWarn ? 'tag-due' : ''}">截止 ${formatShortDate(task.dueDate)}</span>` : ''}
             ${lockIcon ? `<span class="tag tag-lock">${lockIcon}</span>` : ''}
             ${blocked && depTask ? `<span class="tag tag-dep">⏳ 等待：${escapeHtml(depTask.title)}</span>` : ''}
@@ -907,7 +923,7 @@
       <div class="task-actions">
         <button class="icon-btn" data-act="progress">⏳ 進度</button>
         <button class="icon-btn" data-act="split">✂️ 拆分</button>
-        <button class="icon-btn" data-act="move">📅 改期/移動</button>
+        <button class="icon-btn" data-act="move">📅 改期</button>
         <button class="icon-btn" data-act="tomorrow">➡ 延至隔天</button>
         <button class="icon-btn" data-act="edit">✏️ 編輯</button>
         <button class="icon-btn" data-act="del" style="color:var(--danger-rose);">🗑</button>
@@ -1012,7 +1028,7 @@
     document.getElementById('actionModalBody').innerHTML = `
       <p style="font-size:13px; color:var(--text-sub); margin-top:0;"><strong>${escapeHtml(task.title)}</strong>（總預估 ${task.estMin} 分鐘）</p>
       <div class="form-group"><label>目前累積已完成時間（分鐘）</label><input type="number" id="inpPartialMin" min="0" max="${task.estMin}" step="5" value="${task.doneMin || 0}" /></div>
-      <div style="display:flex; gap:6px; margin-bottom:12px;">
+      <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
         <button type="button" class="btn btn-sm" onclick="document.getElementById('inpPartialMin').value=Math.round(${task.estMin}*0.25)">25%</button>
         <button type="button" class="btn btn-sm" onclick="document.getElementById('inpPartialMin').value=Math.round(${task.estMin}*0.5)">50%</button>
         <button type="button" class="btn btn-sm" onclick="document.getElementById('inpPartialMin').value=Math.round(${task.estMin}*0.75)">75%</button>
@@ -1062,8 +1078,8 @@
     document.getElementById('actionModalBody').innerHTML = `
       <p style="font-size:13px; color:var(--text-sub); margin-top:0;">選擇「<strong>${escapeHtml(task.title)}</strong>」的新執行日期（截止日 ${task.dueDate || '無'} 保持不變）：</p>
       <div class="form-group"><label>指定執行日期</label><input type="date" id="inpMoveDate" value="${task.planDate || TODAY}" /></div>
-      ${dependents.length ? `<div class="form-group"><label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="chkCascadeMove" checked /> 連動順延 ${dependents.length} 項後續依賴任務</label></div>` : ''}
-      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+      ${dependents.length ? `<div class="form-group"><label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="chkCascadeMove" checked style="width:auto;" /> 連動順延 ${dependents.length} 項後續依賴任務</label></div>` : ''}
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px; flex-wrap:wrap;">
         <button class="btn" id="btnToPool">🧺 退回任務池</button>
         <div style="display:flex; gap:8px;">
           <button class="btn" onclick="closeModal('actionModal')">取消</button>
@@ -1085,11 +1101,11 @@
 
   // ====== Today View & Dynamic Reschedule ======
   function renderTodayView() {
-    document.getElementById('todayDateLabel').textContent = TODAY;
+    document.getElementById('todayDateLabel').textContent = formatShortDate(TODAY);
     const { tasks, totalRemaining, totalDone } = getDayWorkload(TODAY);
     const recLimit = getRecommendedDailyLimit();
     document.getElementById('todayWorkloadSummary').innerHTML = `
-      <div class="workload-row"><span>今日剩餘待辦：<strong>${totalRemaining} 分鐘</strong>（已完成 ${totalDone} 分鐘）</span><span>建議上限：${recLimit} 分鐘</span></div>
+      <div class="workload-row"><span>今日剩餘：<strong>${totalRemaining} 分鐘</strong>（已完成 ${totalDone} 分鐘）</span><span>建議上限：${recLimit} 分鐘</span></div>
       <div class="progress-track"><div class="progress-fill ${totalRemaining > recLimit ? 'warn' : ''}" style="width:${Math.min(100, Math.round(totalRemaining / Math.max(1, recLimit) * 100))}%"></div></div>
     `;
     const list = document.getElementById('todayTaskList');
@@ -1161,7 +1177,7 @@
 
   function renderSuggestionList(effectiveBudget) {
     const container = document.getElementById('suggestionResults');
-    container.innerHTML = `<div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--sage-dark);">📋 建議調整方案（考量狀態後建議今日上限：${effectiveBudget} 分鐘）</div>`;
+    container.innerHTML = `<div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--sage-dark);">📋 建議調整方案（今日建議上限：${effectiveBudget} 分鐘）</div>`;
     pendingSuggestions.forEach((sug, idx) => {
       const card = document.createElement('div');
       card.className = 'suggestion-card';
@@ -1169,7 +1185,7 @@
         <div style="font-weight:700; font-size:13.5px;">${escapeHtml(sug.title)}（剩 ${sug.remMin} 分鐘）</div>
         <div class="suggestion-reason">💡 ${sug.reasonText}</div>
         <div class="form-grid" style="margin-top:6px;">
-          <div class="form-group" style="margin:0;"><label>處理方式</label>
+          <div class="form-group" style="margin-bottom:6px;"><label>處理方式</label>
             <select data-idx="${idx}" class="sug-action">
               <option value="keep" ${sug.action === 'keep' ? 'selected' : ''}>✅ 保留今日執行</option>
               <option value="shorten" ${sug.action === 'shorten' ? 'selected' : ''}>✂️ 縮短（做部分，其餘改期）</option>
@@ -1177,9 +1193,9 @@
               <option value="pool" ${sug.action === 'pool' ? 'selected' : ''}>🧺 擱置（退回任務池）</option>
             </select>
           </div>
-          <div class="form-group" style="margin:0;"><label>${sug.action === 'shorten' ? '今日分鐘 / 改期日' : '目標日期'}</label>
-            <div style="display:flex; gap:4px;">
-              ${sug.action === 'shorten' ? `<input type="number" class="sug-keepmin" data-idx="${idx}" value="${sug.keepMin}" min="5" max="${sug.remMin - 5}" style="width:75px;" />` : ''}
+          <div class="form-group" style="margin-bottom:6px;"><label>${sug.action === 'shorten' ? '今日分鐘 / 改期日' : '目標日期'}</label>
+            <div style="display:flex; gap:6px;">
+              ${sug.action === 'shorten' ? `<input type="number" class="sug-keepmin" data-idx="${idx}" value="${sug.keepMin}" min="5" max="${sug.remMin - 5}" style="width:85px;" />` : ''}
               <input type="date" class="sug-date" data-idx="${idx}" value="${sug.targetDate}" ${sug.action === 'keep' || sug.action === 'pool' ? 'disabled' : ''} />
             </div>
           </div>
@@ -1219,7 +1235,10 @@
     document.getElementById('monthLabel').textContent = `${currentCalYear}年 ${currentCalMonth + 1}月`;
     const grid = document.getElementById('calendarGrid');
     grid.innerHTML = '';
-    WEEKDAYS.forEach(w => { const h = document.createElement('div'); h.className = 'cal-weekday'; h.textContent = w; grid.appendChild(h); });
+    const isMobile = window.innerWidth <= 768;
+    (isMobile ? WEEKDAYS_SHORT : WEEKDAYS).forEach(w => {
+      const h = document.createElement('div'); h.className = 'cal-weekday'; h.textContent = w; grid.appendChild(h);
+    });
 
     const firstDay = new Date(currentCalYear, currentCalMonth, 1);
     const startOffset = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
@@ -1249,21 +1268,21 @@
       cell.innerHTML = `
         <div class="cal-date-num">
           <span>${d.getDate()}</span>
-          ${hasReview ? `<span style="font-size:10px; color:#8A6428;">🟡複習</span>` : ''}
+          ${hasReview ? `<span class="cal-review-tag" style="font-size:10px; color:#8A6428;">🟡複習</span>` : ''}
         </div>
       `;
 
       examsToday.forEach(ex => {
         const chip = document.createElement('div');
         chip.className = 'cal-chip exam';
-        chip.textContent = `🔴 考：${ex.subject}`;
+        chip.textContent = `🔴${ex.subject}`;
         cell.appendChild(chip);
       });
 
       dayEvents.slice(0, 2).forEach(ev => {
         const chip = document.createElement('div');
         chip.className = 'cal-chip event';
-        chip.textContent = `📌 ${ev.title}`;
+        chip.textContent = `📌${ev.title}`;
         cell.appendChild(chip);
       });
 
@@ -1277,7 +1296,7 @@
       dueTasks.slice(0, 1).forEach(t => {
         const chip = document.createElement('div');
         chip.className = 'cal-chip due';
-        chip.textContent = `截止:${t.title}`;
+        chip.textContent = `止:${t.title}`;
         cell.appendChild(chip);
       });
 
@@ -1285,8 +1304,8 @@
       const totalCount = examsToday.length + dayEvents.length + planned.length + dueTasks.length;
       if (totalCount > shownCount) {
         const more = document.createElement('div');
-        more.style.cssText = 'font-size:10px; color:var(--text-sub);';
-        more.textContent = `+還有 ${totalCount - shownCount} 項`;
+        more.style.cssText = 'font-size:9.5px; color:var(--text-sub);';
+        more.textContent = `+${totalCount - shownCount}`;
         cell.appendChild(more);
       }
 
@@ -1297,7 +1316,7 @@
   }
 
   function renderCalSelectedDetail() {
-    document.getElementById('calSelectedTitle').textContent = `📅 ${selectedCalDate} 的考試、重要事項與任務`;
+    document.getElementById('calSelectedTitle').textContent = `📅 ${selectedCalDate} 明細`;
     const list = document.getElementById('calDayTaskList');
     list.innerHTML = '';
 
@@ -1307,7 +1326,7 @@
 
     if (reviewsToday.length) {
       const banner = document.createElement('div');
-      banner.style.cssText = 'font-size:12.5px; background:var(--warn-bg); color:#8A6428; padding:8px 12px; border-radius:9px; border:1px solid #EED8B8;';
+      banner.style.cssText = 'font-size:12.5px; background:var(--warn-bg); color:#8A6428; padding:8px 10px; border-radius:9px; border:1px solid #EED8B8;';
       banner.textContent = `🟡 此日位於「${reviewsToday.map(r => r.subject).join('、')}」的考前複習期間`;
       list.appendChild(banner);
     }
@@ -1549,6 +1568,10 @@
   document.getElementById('btnAddOnCalDate').onclick = () => openTaskModal(null, selectedCalDate);
   document.getElementById('btnAddEventOnCalDate').onclick = () => openEventModal(null, selectedCalDate);
   document.getElementById('btnTopNewEvent').onclick = () => openEventModal(null, selectedCalDate);
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('view-calendar').classList.contains('active')) renderCalendarView();
+  });
 
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
