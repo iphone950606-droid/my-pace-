@@ -16,7 +16,7 @@
       --radius-lg: 16px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg-paper); color: var(--text-main); line-height: 1.5; padding-bottom: 76px; }
     
     header { background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; padding: 10px 14px; }
@@ -50,7 +50,7 @@
 
     .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; background: var(--bg-card); padding: 12px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
     .week-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .week-label { font-size: 15px; font-weight: 700; min-width: 145px; text-align: center; }
+    .week-label { font-size: 15px; font-weight: 700; min-width: 135px; text-align: center; }
     .summary-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pill { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: var(--sage-soft); color: var(--sage-dark); font-weight: 600; }
     .pill-warn { background: var(--warn-bg); color: #A66E24; }
@@ -102,19 +102,34 @@
     .icon-btn { border: none; background: transparent; color: var(--text-sub); font-size: 11.5px; padding: 3px 6px; border-radius: 5px; cursor: pointer; }
     .icon-btn:hover { background: var(--sage-soft); color: var(--sage-dark); }
 
-    /* Calendar Grid - Fixed for narrow screens */
+    /* Calendar Grid - Desktop & iOS-style Mobile */
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; }
-    .cal-weekday { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--text-sub); padding: 4px 0; overflow: hidden; }
-    .cal-cell { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; min-height: 98px; min-width: 0; padding: 5px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: border-color 0.15s; overflow: hidden; }
+    .cal-legend { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-sub); flex-wrap: wrap; }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-exam { background: var(--danger-rose); }
+    .dot-review { background: var(--warn-amber); }
+    .dot-event { background: var(--event-plum); }
+    .dot-task { background: var(--sage-primary); }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .cal-weekday { text-align: center; font-size: 12px; font-weight: 700; color: var(--text-sub); padding: 6px 0; }
+    .cal-cell { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; min-height: 106px; min-width: 0; padding: 6px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; transition: all 0.15s; overflow: hidden; }
     .cal-cell:hover { border-color: var(--sage-primary); }
-    .cal-cell.other-month { opacity: 0.45; background: var(--bg-muted); }
-    .cal-cell.today { border: 2px solid var(--sage-primary); }
+    .cal-cell.other-month { opacity: 0.38; background: var(--bg-muted); }
     .cal-cell.review-period { background: #FCF9F2; }
     .cal-cell.exam-day { background: #FFF7F7; border-color: #E5B4B4; }
     .cal-cell.exam-and-review { background: linear-gradient(135deg, #FCF9F2 45%, #FFF5F5 55%); border-color: #E5B4B4; }
-    .cal-date-num { font-size: 11.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 1px; }
-    .cal-chip { font-size: 10.5px; padding: 1px 4px; border-radius: 4px; background: var(--sage-soft); color: var(--sage-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; }
+    .cal-cell.selected { border: 2px solid var(--sage-dark); background: #F5F9F6; }
+
+    .cal-date-num { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .cal-num-circle { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+    .cal-cell.today .cal-num-circle { background: var(--danger-rose); color: #fff; font-weight: 700; }
+    .cal-cell.selected:not(.today) .cal-num-circle { background: var(--sage-dark); color: #fff; }
+
+    .cal-dots-row { display: none; justify-content: center; align-items: center; gap: 3px; min-height: 8px; margin-top: 2px; flex-wrap: wrap; }
+    .cal-chips-wrap { display: flex; flex-direction: column; gap: 2px; }
+    .cal-chip { font-size: 11px; padding: 2px 5px; border-radius: 5px; background: var(--sage-soft); color: var(--sage-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cal-chip.exam { background: var(--danger-bg); color: var(--danger-rose); border: 1px solid #EBC8C8; font-weight: 700; }
     .cal-chip.due { background: var(--danger-bg); color: var(--danger-rose); font-weight: 600; }
     .cal-chip.event { background: var(--event-bg); color: var(--event-plum); font-weight: 600; }
@@ -149,7 +164,7 @@
     .toast.show { display: flex; }
     .toast-undo { background: var(--sage-primary); color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 
-    /* Mobile Responsive Overrides */
+    /* iOS Calendar Mobile Mode */
     @media (max-width: 768px) {
       header { position: static; padding: 10px 12px; }
       .brand-sub { display: none; }
@@ -159,13 +174,32 @@
       .week-grid, .today-layout, .goals-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; gap: 0; }
       .week-nav { width: 100%; justify-content: space-between; }
-      .week-label { min-width: auto; font-size: 14px; flex: 1; }
-      .cal-grid { gap: 2px; }
-      .cal-cell { min-height: 68px; padding: 3px 2px; border-radius: 6px; }
-      .cal-date-num { font-size: 11px; flex-direction: column; align-items: flex-start; }
-      .cal-review-tag { font-size: 9px !important; line-height: 1.1; }
-      .cal-chip { font-size: 9.5px; padding: 1px 2px; }
+      .week-label { min-width: auto; font-size: 15px; flex: 1; }
       .tier-box { grid-template-columns: 1fr; }
+
+      /* Compact iOS Calendar Grid */
+      #view-calendar .panel-card:first-child { padding: 12px 8px; }
+      .cal-grid { gap: 2px; }
+      .cal-weekday { font-size: 11px; padding: 4px 0; }
+      .cal-cell {
+        min-height: 48px;
+        height: 48px;
+        padding: 4px 0;
+        border-radius: 10px;
+        border-color: transparent;
+        background: transparent;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 3px;
+      }
+      .cal-cell.review-period { background: #FCF7EC; }
+      .cal-cell.exam-day, .cal-cell.exam-and-review { background: #FDF0F0; }
+      .cal-cell.selected { border: 1.5px solid var(--sage-dark); background: var(--sage-soft); }
+      .cal-date-num { justify-content: center; width: 100%; font-size: 14px; }
+      .cal-num-circle { width: 26px; height: 26px; }
+      .desktop-only { display: none !important; }
+      .cal-chips-wrap { display: none !important; }
+      .cal-dots-row { display: flex !important; }
     }
   </style>
 </head>
@@ -258,18 +292,19 @@
           <div class="week-label" id="monthLabel"></div>
           <button class="btn btn-sm" id="nextMonth">下月 ▶</button>
         </div>
-        <div class="summary-pills">
-          <span class="pill" style="background:var(--event-bg); color:var(--event-plum);">📌 事項</span>
-          <span class="pill" style="background:#FCF9F2; color:#8A6428;">🟡 複習</span>
-          <span class="pill" style="background:var(--danger-bg); color:var(--danger-rose);">🔴 考試/截止</span>
-          <button class="btn btn-event btn-sm" id="btnTopNewEvent">+ 新增重要事項</button>
+        <div class="cal-legend">
+          <span class="legend-item"><span class="dot dot-exam"></span> 考試/截止</span>
+          <span class="legend-item"><span class="dot dot-review"></span> 複習週</span>
+          <span class="legend-item"><span class="dot dot-event"></span> 重要事項</span>
+          <span class="legend-item"><span class="dot dot-task"></span> 待辦任務</span>
+          <button class="btn btn-event btn-sm" id="btnTopNewEvent">+ 重要事項</button>
         </div>
       </div>
       <div class="cal-grid" id="calendarGrid"></div>
     </div>
-    <div class="panel-card" style="margin-top:14px;" id="calDayDetail">
+    <div class="panel-card" style="margin-top:12px;" id="calDayDetail">
       <div class="panel-title">
-        <span id="calSelectedTitle">點選上方日期查看或安排任務</span>
+        <span id="calSelectedTitle">點選上方日期查看明細</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn btn-event btn-sm" id="btnAddEventOnCalDate">+ 重要事項</button>
           <button class="btn btn-primary btn-sm" id="btnAddOnCalDate">+ 待辦任務</button>
@@ -1230,7 +1265,7 @@
     container.appendChild(applyBtn);
   }
 
-  // ====== Calendar View ======
+  // ====== Calendar View (iOS Calendar Style on Mobile) ======
   function renderCalendarView() {
     document.getElementById('monthLabel').textContent = `${currentCalYear}年 ${currentCalMonth + 1}月`;
     const grid = document.getElementById('calendarGrid');
@@ -1262,51 +1297,57 @@
       else if (hasReview) cellStateClass = 'review-period';
 
       const cell = document.createElement('div');
-      cell.className = `cal-cell ${inMonth ? '' : 'other-month'} ${iso === TODAY ? 'today' : ''} ${cellStateClass}`;
-      if (iso === selectedCalDate) cell.style.outline = '2px solid var(--sage-dark)';
+      cell.className = `cal-cell ${inMonth ? '' : 'other-month'} ${iso === TODAY ? 'today' : ''} ${iso === selectedCalDate ? 'selected' : ''} ${cellStateClass}`;
+
+      // iOS-style indicator dots for mobile
+      let dotsHtml = '';
+      if (hasExam || dueTasks.length) dotsHtml += `<span class="dot dot-exam"></span>`;
+      if (hasReview) dotsHtml += `<span class="dot dot-review"></span>`;
+      if (dayEvents.length) dotsHtml += `<span class="dot dot-event"></span>`;
+      if (planned.length) dotsHtml += `<span class="dot dot-task"></span>`;
 
       cell.innerHTML = `
         <div class="cal-date-num">
-          <span>${d.getDate()}</span>
-          ${hasReview ? `<span class="cal-review-tag" style="font-size:10px; color:#8A6428;">🟡複習</span>` : ''}
+          <span class="cal-num-circle">${d.getDate()}</span>
+          ${hasReview ? `<span class="desktop-only" style="font-size:10px; color:#8A6428;">🟡複習</span>` : ''}
         </div>
+        <div class="cal-dots-row">${dotsHtml}</div>
+        <div class="cal-chips-wrap"></div>
       `;
 
+      const chipsWrap = cell.querySelector('.cal-chips-wrap');
       examsToday.forEach(ex => {
         const chip = document.createElement('div');
         chip.className = 'cal-chip exam';
-        chip.textContent = `🔴${ex.subject}`;
-        cell.appendChild(chip);
+        chip.textContent = `🔴 考：${ex.subject}`;
+        chipsWrap.appendChild(chip);
       });
-
       dayEvents.slice(0, 2).forEach(ev => {
         const chip = document.createElement('div');
         chip.className = 'cal-chip event';
-        chip.textContent = `📌${ev.title}`;
-        cell.appendChild(chip);
+        chip.textContent = `📌 ${ev.title}`;
+        chipsWrap.appendChild(chip);
       });
-
       planned.slice(0, 2).forEach(t => {
         const chip = document.createElement('div');
         chip.className = `cal-chip ${t.completed ? 'done' : ''}`;
         chip.textContent = t.title;
-        cell.appendChild(chip);
+        chipsWrap.appendChild(chip);
       });
-
       dueTasks.slice(0, 1).forEach(t => {
         const chip = document.createElement('div');
         chip.className = 'cal-chip due';
-        chip.textContent = `止:${t.title}`;
-        cell.appendChild(chip);
+        chip.textContent = `截止:${t.title}`;
+        chipsWrap.appendChild(chip);
       });
 
       const shownCount = examsToday.length + Math.min(2, dayEvents.length) + Math.min(2, planned.length) + Math.min(1, dueTasks.length);
       const totalCount = examsToday.length + dayEvents.length + planned.length + dueTasks.length;
       if (totalCount > shownCount) {
         const more = document.createElement('div');
-        more.style.cssText = 'font-size:9.5px; color:var(--text-sub);';
-        more.textContent = `+${totalCount - shownCount}`;
-        cell.appendChild(more);
+        more.style.cssText = 'font-size:10px; color:var(--text-sub);';
+        more.textContent = `+還有 ${totalCount - shownCount} 項`;
+        chipsWrap.appendChild(more);
       }
 
       cell.onclick = () => { selectedCalDate = iso; renderCalendarView(); renderCalSelectedDetail(); };
@@ -1316,7 +1357,10 @@
   }
 
   function renderCalSelectedDetail() {
-    document.getElementById('calSelectedTitle').textContent = `📅 ${selectedCalDate} 明細`;
+    const [, m, d] = selectedCalDate.split('-');
+    const dayObj = new Date(selectedCalDate + 'T00:00:00');
+    const wd = WEEKDAYS[dayObj.getDay() === 0 ? 6 : dayObj.getDay() - 1];
+    document.getElementById('calSelectedTitle').textContent = `📅 ${Number(m)}月${Number(d)}日（${wd}）`;
     const list = document.getElementById('calDayTaskList');
     list.innerHTML = '';
 
@@ -1332,7 +1376,7 @@
     }
 
     if (!examsToday.length && !reviewsToday.length && !dayEvents.length && !items.length) {
-      list.innerHTML = `<div class="empty-hint">這一天目前沒有考試、重要事項或排定任務，可點右上角按鈕新增</div>`;
+      list.innerHTML = `<div class="empty-hint">這一天目前沒有行程或待辦，可點右上角按鈕新增</div>`;
       return;
     }
 
