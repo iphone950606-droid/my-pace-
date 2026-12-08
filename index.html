@@ -34,6 +34,9 @@
     .sync-badge.syncing { background: var(--warn-bg); color: #9A6620; border-color: #EED8B8; }
     .sync-badge.error { background: var(--danger-bg); color: var(--danger-rose); border-color: #EBC8C8; }
 
+    .standalone-banner { max-width: 1180px; margin: 10px auto 0; padding: 10px 14px; background: var(--warn-bg); border: 1px solid #EED8B8; border-radius: 12px; font-size: 12.5px; color: #8A5A19; display: none; align-items: center; justify-content: space-between; gap: 8px; }
+    .standalone-banner.show { display: flex; }
+
     .btn { border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; white-space: nowrap; }
     .btn:hover { border-color: var(--sage-primary); background: var(--sage-soft); }
     .btn-primary { background: var(--sage-primary); color: #fff; border-color: var(--sage-primary); }
@@ -164,7 +167,6 @@
     .toast.show { display: flex; }
     .toast-undo { background: var(--sage-primary); color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 
-    /* iOS Calendar Mobile Mode */
     @media (max-width: 768px) {
       header { position: static; padding: 10px 12px; }
       .brand-sub { display: none; }
@@ -177,21 +179,10 @@
       .week-label { min-width: auto; font-size: 15px; flex: 1; }
       .tier-box { grid-template-columns: 1fr; }
 
-      /* Compact iOS Calendar Grid */
       #view-calendar .panel-card:first-child { padding: 12px 8px; }
       .cal-grid { gap: 2px; }
       .cal-weekday { font-size: 11px; padding: 4px 0; }
-      .cal-cell {
-        min-height: 48px;
-        height: 48px;
-        padding: 4px 0;
-        border-radius: 10px;
-        border-color: transparent;
-        background: transparent;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 3px;
-      }
+      .cal-cell { min-height: 48px; height: 48px; padding: 4px 0; border-radius: 10px; border-color: transparent; background: transparent; align-items: center; justify-content: flex-start; gap: 3px; }
       .cal-cell.review-period { background: #FCF7EC; }
       .cal-cell.exam-day, .cal-cell.exam-and-review { background: #FDF0F0; }
       .cal-cell.selected { border: 1.5px solid var(--sage-dark); background: var(--sage-soft); }
@@ -228,6 +219,13 @@
   </div>
 </header>
 
+<div style="padding: 0 12px;">
+  <div class="standalone-banner" id="standaloneNotice">
+    <span>📱 偵測到你從手機主畫面開啟：若尚未與 Safari 同步，請點右側按鈕貼上一次連線碼即可載入全部資料。</span>
+    <button class="btn btn-primary btn-sm" onclick="openSettingsModal()">立即同步</button>
+  </div>
+</div>
+
 <main>
   <section id="view-week" class="view-section active">
     <div class="toolbar">
@@ -238,6 +236,13 @@
         <button class="btn btn-ghost btn-sm" id="thisWeek">本週</button>
       </div>
       <div class="summary-pills" id="weekSummaryPills"></div>
+    </div>
+    <div id="allTasksDrawer" class="panel-card" style="display:none; margin-bottom:14px;">
+      <div class="panel-title">
+        <span>📋 全部任務總覽（包含過去與未來所有日期）</span>
+        <button class="btn btn-ghost btn-sm" onclick="toggleAllTasksDrawer()">✕ 收起</button>
+      </div>
+      <div class="task-list" id="allTasksDrawerList"></div>
     </div>
     <div class="week-grid" id="weekGrid"></div>
   </section>
@@ -503,31 +508,46 @@
 
 <!-- Settings, Cloud Sync & Backup Modal -->
 <div class="modal-backdrop" id="settingsModal">
-  <div class="modal" style="max-width:500px;">
+  <div class="modal" style="max-width:520px;">
     <div class="modal-header">
-      <h3 class="modal-title">⚙ 雲端同步、負荷與備份設定</h3>
+      <h3 class="modal-title">⚙ 雲端同步、歷史救援與備份</h3>
       <button class="btn btn-ghost btn-sm" onclick="closeModal('settingsModal')">✕</button>
     </div>
 
     <div style="background:var(--sage-soft); border:1px solid #C7DDD0; border-radius:12px; padding:12px; margin-bottom:14px;">
-      <strong style="color:var(--sage-dark); font-size:14px;">☁️ 免費雲端跨裝置自動同步（Firebase）</strong>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <strong style="color:var(--sage-dark); font-size:14px;">☁️ 免費雲端跨裝置自動同步</strong>
+        <button type="button" class="btn btn-sm" id="btnCopySyncBundle">📋 複製完整連線碼</button>
+      </div>
       <p style="font-size:12px; color:var(--text-sub); margin:4px 0 10px 0;">
-        貼上你的 Firebase 設定代碼與自訂「同步暗號」，電腦與 iPhone 輸入相同內容即可即時自動同步。
+        已開啟防覆蓋保護：新裝置連線時會自動優先下載雲端最新資料，不會被預設範例覆蓋。
       </p>
       <div class="form-group">
-        <label for="syncRoomId">1. 你的專屬同步暗號（Sync ID，電腦與手機填一樣）</label>
+        <label for="syncRoomId">1. 你的專屬同步暗號（Sync ID）</label>
         <input type="text" id="syncRoomId" placeholder="例如：mypace-jw-2026" />
       </div>
       <div class="form-group">
-        <label for="firebaseConfigText">2. Firebase Config 貼上區</label>
-        <textarea id="firebaseConfigText" rows="4" placeholder='貼上包含 apiKey、authDomain、projectId 的那一段程式碼即可'></textarea>
+        <label for="firebaseConfigText">2. Firebase Config（或貼上完整連線碼會自動填入兩欄）</label>
+        <textarea id="firebaseConfigText" rows="3" placeholder='貼上包含 apiKey、projectId 的程式碼，或「完整連線碼」'></textarea>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm" id="btnDisconnectCloud">中斷雲端連線</button>
+        <button type="button" class="btn btn-sm" id="btnDisconnectCloud">中斷連線</button>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" id="btnForcePushCloud">⬆ 立即上傳覆蓋雲端</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnConnectCloud">🔗 連線並開啟同步</button>
+          <button type="button" class="btn btn-sm" id="btnForcePushCloud">⬆ 強制上傳覆蓋雲端</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnConnectCloud">🔗 連線並載入雲端</button>
         </div>
+      </div>
+    </div>
+
+    <div style="background:var(--warn-bg); border:1px solid #EED8B8; border-radius:12px; padding:12px; margin-bottom:14px;">
+      <strong style="color:#8A5A19; font-size:13.5px;">🕰 雲端每日自動備份救援</strong>
+      <p style="font-size:12px; color:var(--text-sub); margin:4px 0 8px 0;">
+        系統每天同步時都會在雲端保留當日備份快照。若不小心改亂資料，可選擇日期還原：
+      </p>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="btnLoadCloudBackups">🔍 查詢可還原的歷史備份</button>
+        <select id="cloudBackupSelect" style="width:auto; flex:1; display:none;"></select>
+        <button type="button" class="btn btn-primary btn-sm" id="btnRestoreCloudBackup" style="display:none;">還原此日資料</button>
       </div>
     </div>
 
@@ -541,11 +561,11 @@
         <input type="number" id="setBufferPct" min="0" max="70" step="5" />
       </div>
     </div>
-    <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
       <button class="btn btn-primary btn-sm" id="btnSaveSettings">儲存負荷設定</button>
     </div>
 
-    <hr style="border:none; border-top:1px solid var(--border-color); margin:12px 0;" />
+    <hr style="border:none; border-top:1px solid var(--border-color); margin:10px 0;" />
     <label>本機備份（JSON 匯出 / 匯入）</label>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
       <button class="btn btn-sm" id="btnExportJson">⬇ 匯出 JSON 備份</button>
@@ -575,6 +595,9 @@
     const dt = new Date(d);
     return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
   }
+  function getTodayISO() {
+    return toISODate(new Date());
+  }
   function addDays(isoStr, days) {
     const [y, m, d] = isoStr.split('-').map(Number);
     return toISODate(new Date(y, m - 1, d + days));
@@ -598,36 +621,34 @@
     return prefix + Math.random().toString(36).slice(2, 9);
   }
 
-  const TODAY = toISODate(new Date());
-  const THIS_MONDAY = getMonday(TODAY);
-
   function createSeedState() {
-    const t1 = uid(), t2 = uid(), t3 = uid(), t4 = uid(), t5 = uid();
+    const today = getTodayISO();
+    const mon = getMonday(today);
+    const t1 = uid(), t2 = uid(), t3 = uid();
     return {
+      isSeed: true,
       updatedAt: 0,
       settings: { dailyCapacityMin: 240, bufferPercent: 30 },
       tasks: [
-        { id: t1, title: '看完中會第一課教學影片', category: '中級會計學', estMin: 180, doneMin: 45, completed: false, startDate: THIS_MONDAY, planDate: TODAY, dueDate: addDays(THIS_MONDAY, 4), remindDays: 2, priority: 'high', dependencyId: '', lockState: 'fixed-deadline', notes: '共 180 分鐘，已看 45 分鐘，剩餘可彈性拆分' },
-        { id: t2, title: '整理中會第一課核心觀念筆記', category: '中級會計學', estMin: 60, doneMin: 0, completed: false, startDate: '', planDate: addDays(TODAY, 1), dueDate: addDays(THIS_MONDAY, 5), remindDays: 2, priority: 'normal', dependencyId: t1, lockState: 'flexible', notes: '需先看完第一課影片才會解鎖' },
-        { id: t3, title: '練習第一課習題與訂正錯題', category: '中級會計學', estMin: 90, doneMin: 0, completed: false, startDate: '', planDate: addDays(THIS_MONDAY, 4), dueDate: addDays(THIS_MONDAY, 6), remindDays: 2, priority: 'high', dependencyId: t2, lockState: 'flexible', notes: '' },
-        { id: t4, title: '稅法架構重點整理（所得稅章節）', category: '稅法', estMin: 60, doneMin: 0, completed: false, startDate: '', planDate: addDays(THIS_MONDAY, 2), dueDate: addDays(THIS_MONDAY, 10), remindDays: 3, priority: 'normal', dependencyId: '', lockState: 'flexible', notes: '獨立科目，不受中會進度影響' },
-        { id: t5, title: '多益高頻單字聽力練習 1 回', category: '英文', estMin: 40, doneMin: 0, completed: false, startDate: '', planDate: '', dueDate: '', remindDays: 1, priority: 'low', dependencyId: '', lockState: 'flexible', notes: '精神不錯時從任務池拉進當日' }
+        { id: t1, title: '（範例）看完中會第一課教學影片', category: '中級會計學', estMin: 180, doneMin: 45, completed: false, startDate: mon, planDate: today, dueDate: addDays(mon, 4), remindDays: 2, priority: 'high', dependencyId: '', lockState: 'fixed-deadline', notes: '新增你的第一個任務或連線雲端後會自動替換' },
+        { id: t2, title: '（範例）整理中會核心觀念筆記', category: '中級會計學', estMin: 60, doneMin: 0, completed: false, startDate: '', planDate: addDays(today, 1), dueDate: addDays(mon, 5), remindDays: 2, priority: 'normal', dependencyId: t1, lockState: 'flexible', notes: '' },
+        { id: t3, title: '（範例）多益單字聽力練習 1 回', category: '英文', estMin: 40, doneMin: 0, completed: false, startDate: '', planDate: '', dueDate: '', remindDays: 1, priority: 'low', dependencyId: '', lockState: 'flexible', notes: '' }
       ],
-      events: [{ id: 'ev_1', title: '繳交學習心得報告截止', date: addDays(THIS_MONDAY, 3), tag: '重要日子', note: '記得確認上傳格式' }],
-      goals: [{ id: 'g_1', title: '本週中會學習推進目標', category: '中級會計學', minTarget: '完成 1 堂課影片（最低標準）', idealTarget: '完成 2 堂課＋觀念筆記（理想標準）', stretchTarget: '完成 3 堂課＋習題練習（額外挑戰）', achievedLevel: 'min' }],
-      exams: [{ id: 'e_1', subject: '中級會計學 期中測驗', category: '中級會計學', examDate: addDays(THIS_MONDAY, 18), reviewWeeks: 2 }]
+      events: [],
+      goals: [{ id: 'g_1', title: '本週彈性學習推進目標', category: '', minTarget: '完成最低底線進度', idealTarget: '完成理想規劃進度', stretchTarget: '完成額外挑戰進度', achievedLevel: '' }],
+      exams: []
     };
   }
 
   let state = loadState();
   let undoStack = [];
-  let currentWeekMonday = THIS_MONDAY;
+  let currentWeekMonday = getMonday(getTodayISO());
   let currentCalYear = new Date().getFullYear();
   let currentCalMonth = new Date().getMonth();
-  let selectedCalDate = TODAY;
+  let selectedCalDate = getTodayISO();
   let pendingSuggestions = [];
 
-  // ====== Cloud Sync Engine ======
+  // ====== Cloud Sync Engine (Anti-Overwrite Protected) ======
   let db = null;
   let unsubCloud = null;
   let currentRoomId = '';
@@ -637,13 +658,26 @@
     const el = document.getElementById('syncStatusBadge');
     el.className = `sync-badge ${status}`;
     el.textContent = text;
+    updateStandaloneBanner();
+  }
+
+  function updateStandaloneBanner() {
+    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    const banner = document.getElementById('standaloneNotice');
+    if (isStandalone && !currentRoomId) banner.classList.add('show');
+    else banner.classList.remove('show');
   }
 
   function parseFirebaseConfig(rawText) {
     if (!rawText) return null;
     try {
       const parsed = JSON.parse(rawText);
-      if (parsed.apiKey && parsed.projectId) return parsed;
+      if (parsed.roomId && parsed.config && parsed.config.apiKey) {
+        return { roomId: parsed.roomId, config: parsed.config };
+      }
+      if (parsed.apiKey && parsed.projectId) {
+        return { roomId: '', config: parsed };
+      }
     } catch (_) {}
     const extract = key => {
       const m = rawText.match(new RegExp(`${key}\\s*:\\s*["']([^"']+)["']`));
@@ -657,17 +691,18 @@
       messagingSenderId: extract('messagingSenderId'),
       appId: extract('appId')
     };
-    return (cfg.apiKey && cfg.projectId) ? cfg : null;
+    return (cfg.apiKey && cfg.projectId) ? { roomId: '', config: cfg } : null;
   }
 
   function initCloudSyncFromStorage() {
     try {
       const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || 'null');
-      if (saved && saved.roomId && saved.config) connectFirebase(saved.roomId, saved.config, false);
-    } catch (e) {}
+      if (saved && saved.roomId && saved.config) connectFirebase(saved.roomId, saved.config);
+      else updateStandaloneBanner();
+    } catch (e) { updateStandaloneBanner(); }
   }
 
-  function connectFirebase(roomId, config, pushLocalFirst = false) {
+  function connectFirebase(roomId, config) {
     if (!window.firebase) { setSyncBadge('error', '⚠️ 雲端套件未載入'); return; }
     try {
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
@@ -676,26 +711,32 @@
       if (!app) app = firebase.initializeApp(config, appName);
       db = firebase.firestore(app);
       currentRoomId = roomId.trim();
-      setSyncBadge('syncing', '🔄 連線中...');
+      setSyncBadge('syncing', '🔄 同步檢查中...');
 
       const docRef = db.collection('mypace_rooms').doc(currentRoomId);
       unsubCloud = docRef.onSnapshot(snap => {
         setSyncBadge('online', `☁️ 已同步 (${currentRoomId})`);
         if (!snap.exists) {
-          if (state.tasks && state.tasks.length) pushStateToCloud();
+          // Only initialize cloud if user has real (non-seed) data
+          if (!state.isSeed) pushStateToCloud();
           return;
         }
         const remote = snap.data();
         if (!remote || !remote.payload) return;
         const remoteState = JSON.parse(remote.payload);
-        if ((remoteState.updatedAt || 0) > (state.updatedAt || 0)) {
+        const remoteTime = remoteState.updatedAt || 0;
+        const localTime = state.updatedAt || 0;
+
+        // If local is still seed data, ALWAYS adopt cloud data
+        if (state.isSeed || remoteTime > localTime) {
           isApplyingRemote = true;
           state = normalizeState(remoteState);
+          state.isSeed = false;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           window._lastSnapshot = JSON.stringify(state);
           renderAll();
           isApplyingRemote = false;
-        } else if (pushLocalFirst && (state.updatedAt || 0) > (remoteState.updatedAt || 0)) {
+        } else if (localTime > remoteTime && !state.isSeed) {
           pushStateToCloud();
         }
       }, err => {
@@ -709,20 +750,29 @@
   }
 
   function pushStateToCloud() {
-    if (!db || !currentRoomId || isApplyingRemote) return;
+    if (!db || !currentRoomId || isApplyingRemote || state.isSeed) return;
     setSyncBadge('syncing', '🔄 同步中...');
-    db.collection('mypace_rooms').doc(currentRoomId).set({
-      updatedAt: state.updatedAt || Date.now(),
-      payload: JSON.stringify(state)
-    }).then(() => {
+    const payloadStr = JSON.stringify(state);
+    const now = state.updatedAt || Date.now();
+    const todayKey = getTodayISO();
+
+    const roomRef = db.collection('mypace_rooms').doc(currentRoomId);
+    roomRef.set({ updatedAt: now, payload: payloadStr }).then(() => {
       setSyncBadge('online', `☁️ 已同步 (${currentRoomId})`);
+      // Save automatic daily backup snapshot
+      roomRef.collection('backups').doc(todayKey).set({
+        date: todayKey,
+        updatedAt: now,
+        taskCount: (state.tasks || []).length,
+        payload: payloadStr
+      }).catch(() => {});
     }).catch(() => {
       setSyncBadge('error', '⚠️ 上傳失敗（已存本機）');
     });
   }
 
   function normalizeState(parsed) {
-    if (!parsed.tasks || !parsed.settings) return createSeedState();
+    if (!parsed || !Array.isArray(parsed.tasks) || !parsed.settings) return createSeedState();
     if (!Array.isArray(parsed.events)) parsed.events = [];
     if (!Array.isArray(parsed.goals)) parsed.goals = [];
     if (!Array.isArray(parsed.exams)) parsed.exams = [];
@@ -740,8 +790,9 @@
   function saveState(recordUndo = true) {
     if (recordUndo && window._lastSnapshot) {
       undoStack.push(window._lastSnapshot);
-      if (undoStack.length > 20) undoStack.shift();
+      if (undoStack.length > 25) undoStack.shift();
     }
+    state.isSeed = false;
     state.updatedAt = Date.now();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     window._lastSnapshot = JSON.stringify(state);
@@ -763,6 +814,7 @@
     if (!undoStack.length) { showToast('目前沒有可復原的操作', false); return; }
     const prev = undoStack.pop();
     state = JSON.parse(prev);
+    state.isSeed = false;
     state.updatedAt = Date.now();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     window._lastSnapshot = JSON.stringify(state);
@@ -809,9 +861,8 @@
     const reviewsToday = [];
     for (const ex of state.exams) {
       if (!ex.examDate) continue;
-      if (ex.examDate === isoDate) {
-        examsToday.push(ex);
-      } else {
+      if (ex.examDate === isoDate) examsToday.push(ex);
+      else {
         const weeks = Number(ex.reviewWeeks || 0);
         if (weeks > 0) {
           const startReview = addDays(ex.examDate, -(weeks * 7));
@@ -841,7 +892,30 @@
   }
 
   // ====== Week View ======
+  function toggleAllTasksDrawer() {
+    const drawer = document.getElementById('allTasksDrawer');
+    const isHidden = drawer.style.display === 'none';
+    drawer.style.display = isHidden ? 'block' : 'none';
+    if (isHidden) renderAllTasksDrawer();
+  }
+  window.toggleAllTasksDrawer = toggleAllTasksDrawer;
+
+  function renderAllTasksDrawer() {
+    const list = document.getElementById('allTasksDrawerList');
+    list.innerHTML = '';
+    const sorted = [...state.tasks].sort((a, b) => (a.planDate || '9999').localeCompare(b.planDate || '9999'));
+    if (!sorted.length) {
+      list.innerHTML = `<div class="empty-hint">目前沒有任何任務</div>`;
+      return;
+    }
+    sorted.forEach(t => {
+      const el = createTaskElement(t, true);
+      list.appendChild(el);
+    });
+  }
+
   function renderWeekView() {
+    const TODAY = getTodayISO();
     const grid = document.getElementById('weekGrid');
     grid.innerHTML = '';
     const endSunday = addDays(currentWeekMonday, 6);
@@ -920,13 +994,16 @@
     grid.appendChild(poolCard);
 
     document.getElementById('weekSummaryPills').innerHTML = `
-      <span class="pill">本週總排程：${Math.round(weekTotalMin / 60 * 10) / 10} 小時</span>
-      <span class="pill">已完成：${Math.round(weekDoneMin / 60 * 10) / 10} 小時</span>
-      ${overloadDays > 0 ? `<span class="pill pill-warn">⚠️ ${overloadDays} 天超負荷</span>` : '<span class="pill">✨ 保留 30% 緩衝</span>'}
+      <span class="pill">本週排程：${Math.round(weekTotalMin / 60 * 10) / 10}h</span>
+      <span class="pill">已完成：${Math.round(weekDoneMin / 60 * 10) / 10}h</span>
+      ${overloadDays > 0 ? `<span class="pill pill-warn">⚠️ ${overloadDays} 天超負荷</span>` : ''}
+      <button class="btn btn-sm" onclick="toggleAllTasksDrawer()">📋 全部任務 (${state.tasks.length})</button>
     `;
+    if (document.getElementById('allTasksDrawer').style.display !== 'none') renderAllTasksDrawer();
   }
 
-  function createTaskElement(task) {
+  function createTaskElement(task, showPlanDateTag = false) {
+    const TODAY = getTodayISO();
     const blocked = isTaskBlocked(task);
     const rem = getRemainingMin(task);
     const pct = task.estMin > 0 ? Math.min(100, Math.round(((task.completed ? task.estMin : task.doneMin) / task.estMin) * 100)) : 0;
@@ -946,6 +1023,7 @@
         <div class="task-main">
           <div class="task-title">${escapeHtml(task.title)}</div>
           <div class="task-meta">
+            ${showPlanDateTag ? `<span class="tag tag-lock">📅 ${task.planDate || '未排期(任務池)'}</span>` : ''}
             ${task.category ? `<span class="tag tag-cat">${escapeHtml(task.category)}</span>` : ''}
             <span class="tag">⏱ 剩 ${rem}m / ${task.estMin}m (${pct}%)</span>
             ${task.dueDate ? `<span class="tag ${dueWarn ? 'tag-due' : ''}">截止 ${formatShortDate(task.dueDate)}</span>` : ''}
@@ -1047,6 +1125,7 @@
   }
 
   function handleTaskAction(act, task) {
+    const TODAY = getTodayISO();
     if (act === 'edit') openTaskModal(task);
     else if (act === 'del' && confirm(`確定要刪除「${task.title}」嗎？`)) {
       state.tasks = state.tasks.filter(t => t.id !== task.id);
@@ -1108,6 +1187,7 @@
   }
 
   function openMoveModal(task) {
+    const TODAY = getTodayISO();
     const dependents = state.tasks.filter(t => t.dependencyId === task.id && !t.completed);
     document.getElementById('actionModalTitle').textContent = '📅 移動 / 重新排程';
     document.getElementById('actionModalBody').innerHTML = `
@@ -1136,6 +1216,7 @@
 
   // ====== Today View & Dynamic Reschedule ======
   function renderTodayView() {
+    const TODAY = getTodayISO();
     document.getElementById('todayDateLabel').textContent = formatShortDate(TODAY);
     const { tasks, totalRemaining, totalDone } = getDayWorkload(TODAY);
     const recLimit = getRecommendedDailyLimit();
@@ -1158,6 +1239,7 @@
   document.getElementById('btnOpenDynamic').onclick = () => document.getElementById('dynamicReschedulePanel').scrollIntoView({ behavior: 'smooth' });
 
   document.getElementById('btnGeneratePlan').onclick = () => {
+    const TODAY = getTodayISO();
     const condFactor = Number(document.querySelector('#conditionGroup .cond-btn.active')?.dataset.factor || 1);
     const rawAvail = Math.max(0, Number(document.getElementById('availMinutesInput').value) || 0);
     const reduceMode = document.getElementById('reduceLoadSelect').value;
@@ -1211,6 +1293,7 @@
   };
 
   function renderSuggestionList(effectiveBudget) {
+    const TODAY = getTodayISO();
     const container = document.getElementById('suggestionResults');
     container.innerHTML = `<div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--sage-dark);">📋 建議調整方案（今日建議上限：${effectiveBudget} 分鐘）</div>`;
     pendingSuggestions.forEach((sug, idx) => {
@@ -1265,8 +1348,9 @@
     container.appendChild(applyBtn);
   }
 
-  // ====== Calendar View (iOS Calendar Style on Mobile) ======
+  // ====== Calendar View ======
   function renderCalendarView() {
+    const TODAY = getTodayISO();
     document.getElementById('monthLabel').textContent = `${currentCalYear}年 ${currentCalMonth + 1}月`;
     const grid = document.getElementById('calendarGrid');
     grid.innerHTML = '';
@@ -1299,7 +1383,6 @@
       const cell = document.createElement('div');
       cell.className = `cal-cell ${inMonth ? '' : 'other-month'} ${iso === TODAY ? 'today' : ''} ${iso === selectedCalDate ? 'selected' : ''} ${cellStateClass}`;
 
-      // iOS-style indicator dots for mobile
       let dotsHtml = '';
       if (hasExam || dueTasks.length) dotsHtml += `<span class="dot dot-exam"></span>`;
       if (hasReview) dotsHtml += `<span class="dot dot-review"></span>`;
@@ -1317,37 +1400,22 @@
 
       const chipsWrap = cell.querySelector('.cal-chips-wrap');
       examsToday.forEach(ex => {
-        const chip = document.createElement('div');
-        chip.className = 'cal-chip exam';
-        chip.textContent = `🔴 考：${ex.subject}`;
-        chipsWrap.appendChild(chip);
+        const chip = document.createElement('div'); chip.className = 'cal-chip exam'; chip.textContent = `🔴 考：${ex.subject}`; chipsWrap.appendChild(chip);
       });
       dayEvents.slice(0, 2).forEach(ev => {
-        const chip = document.createElement('div');
-        chip.className = 'cal-chip event';
-        chip.textContent = `📌 ${ev.title}`;
-        chipsWrap.appendChild(chip);
+        const chip = document.createElement('div'); chip.className = 'cal-chip event'; chip.textContent = `📌 ${ev.title}`; chipsWrap.appendChild(chip);
       });
       planned.slice(0, 2).forEach(t => {
-        const chip = document.createElement('div');
-        chip.className = `cal-chip ${t.completed ? 'done' : ''}`;
-        chip.textContent = t.title;
-        chipsWrap.appendChild(chip);
+        const chip = document.createElement('div'); chip.className = `cal-chip ${t.completed ? 'done' : ''}`; chip.textContent = t.title; chipsWrap.appendChild(chip);
       });
       dueTasks.slice(0, 1).forEach(t => {
-        const chip = document.createElement('div');
-        chip.className = 'cal-chip due';
-        chip.textContent = `截止:${t.title}`;
-        chipsWrap.appendChild(chip);
+        const chip = document.createElement('div'); chip.className = 'cal-chip due'; chip.textContent = `截止:${t.title}`; chipsWrap.appendChild(chip);
       });
 
       const shownCount = examsToday.length + Math.min(2, dayEvents.length) + Math.min(2, planned.length) + Math.min(1, dueTasks.length);
       const totalCount = examsToday.length + dayEvents.length + planned.length + dueTasks.length;
       if (totalCount > shownCount) {
-        const more = document.createElement('div');
-        more.style.cssText = 'font-size:10px; color:var(--text-sub);';
-        more.textContent = `+還有 ${totalCount - shownCount} 項`;
-        chipsWrap.appendChild(more);
+        const more = document.createElement('div'); more.style.cssText = 'font-size:10px; color:var(--text-sub);'; more.textContent = `+還有 ${totalCount - shownCount} 項`; chipsWrap.appendChild(more);
       }
 
       cell.onclick = () => { selectedCalDate = iso; renderCalendarView(); renderCalSelectedDetail(); };
@@ -1385,7 +1453,7 @@
     items.forEach(t => list.appendChild(createTaskElement(t)));
   }
 
-  function openEventModal(ev = null, defaultDate = selectedCalDate || TODAY) {
+  function openEventModal(ev = null, defaultDate = selectedCalDate || getTodayISO()) {
     document.getElementById('eventModalTitle').textContent = ev ? '✏️ 編輯重要事項' : '📌 新增重要事項';
     document.getElementById('eventId').value = ev ? ev.id : '';
     document.getElementById('eventTitle').value = ev ? ev.title : '';
@@ -1408,6 +1476,7 @@
 
   // ====== Goals & Exams ======
   function renderGoalsAndExams() {
+    const TODAY = getTodayISO();
     const gList = document.getElementById('goalsList');
     gList.innerHTML = '';
     state.goals.forEach(g => {
@@ -1461,7 +1530,7 @@
     document.getElementById('examModalTitle').textContent = ex ? '✏️ 編輯考試設定' : '📚 新增考試';
     document.getElementById('examId').value = ex ? ex.id : '';
     document.getElementById('examSubject').value = ex ? ex.subject : '';
-    document.getElementById('examDateInput').value = ex ? ex.examDate : addDays(TODAY, 21);
+    document.getElementById('examDateInput').value = ex ? ex.examDate : addDays(getTodayISO(), 21);
     document.getElementById('examReviewWeeks').value = ex ? (ex.reviewWeeks ?? 2) : 2;
     document.getElementById('examCategory').value = ex ? (ex.category || '') : '';
     openModal('examModal');
@@ -1487,7 +1556,7 @@
     saveState();
   };
 
-  function openTaskModal(task = null, defaultDate = TODAY) {
+  function openTaskModal(task = null, defaultDate = getTodayISO()) {
     document.getElementById('taskModalTitle').textContent = task ? '編輯任務' : '新增任務';
     document.getElementById('taskId').value = task ? task.id : '';
     document.getElementById('taskTitle').value = task ? task.title : '';
@@ -1522,11 +1591,15 @@
     const doneMin = Math.max(0, Math.min(estMin, Number(document.getElementById('taskDoneMin').value) || 0));
     const payload = { id: id || uid(), title: document.getElementById('taskTitle').value.trim(), category: document.getElementById('taskCategory').value.trim(), priority: document.getElementById('taskPriority').value, estMin, doneMin, completed: doneMin >= estMin, startDate: document.getElementById('taskStartDate').value, planDate: document.getElementById('taskPlanDate').value, dueDate: document.getElementById('taskDueDate').value, remindDays: Number(document.getElementById('taskRemindDays').value) || 0, lockState: document.getElementById('taskLock').value, dependencyId: depId, notes: document.getElementById('taskNotes').value.trim() };
     if (id) { const idx = state.tasks.findIndex(t => t.id === id); if (idx !== -1) state.tasks[idx] = { ...state.tasks[idx], ...payload }; }
-    else state.tasks.push(payload);
+    else {
+      // If user adds their first real task while still on seed state, replace seed tasks cleanly
+      if (state.isSeed) state.tasks = [];
+      state.tasks.push(payload);
+    }
     closeModal('taskModal'); saveState(); showToast(id ? '已更新任務' : '已新增任務');
   };
 
-  // ====== Settings, Cloud Sync & Backup Events ======
+  // ====== Settings, Cloud Sync & Backup Recovery Events ======
   function openSettingsModal() {
     document.getElementById('setDailyCap').value = state.settings.dailyCapacityMin;
     document.getElementById('setBufferPct').value = state.settings.bufferPercent;
@@ -1537,26 +1610,50 @@
     } catch (_) {}
     openModal('settingsModal');
   }
+  window.openSettingsModal = openSettingsModal;
   document.getElementById('btnSettings').onclick = openSettingsModal;
   document.getElementById('syncStatusBadge').onclick = openSettingsModal;
 
-  document.getElementById('btnConnectCloud').onclick = () => {
+  // Auto-fill Room ID + Config when pasting a bundle
+  document.getElementById('firebaseConfigText').addEventListener('input', e => {
+    const parsed = parseFirebaseConfig(e.target.value);
+    if (parsed && parsed.roomId && !document.getElementById('syncRoomId').value.trim()) {
+      document.getElementById('syncRoomId').value = parsed.roomId;
+    }
+  });
+
+  document.getElementById('btnCopySyncBundle').onclick = () => {
     const roomId = document.getElementById('syncRoomId').value.trim();
+    const parsed = parseFirebaseConfig(document.getElementById('firebaseConfigText').value.trim());
+    if (!roomId || !parsed) { alert('請先填好同步暗號與 Firebase Config 再複製！'); return; }
+    const bundle = JSON.stringify({ roomId, config: parsed.config });
+    navigator.clipboard.writeText(bundle).then(() => {
+      showToast('已複製完整連線碼！貼到另一台裝置的 Config 欄即可一鍵連線', false);
+    }).catch(() => {
+      prompt('請長按全選複製下方完整連線碼：', bundle);
+    });
+  };
+
+  document.getElementById('btnConnectCloud').onclick = () => {
     const rawCfg = document.getElementById('firebaseConfigText').value.trim();
+    const parsed = parseFirebaseConfig(rawCfg);
+    const roomId = document.getElementById('syncRoomId').value.trim() || (parsed && parsed.roomId) || '';
     if (!roomId) { alert('請先輸入一組專屬同步暗號（例如：mypace-jw-2026）'); return; }
-    const cfg = parseFirebaseConfig(rawCfg);
-    if (!cfg) { alert('無法辨識 Firebase Config，請確認貼上的內容包含 apiKey 與 projectId。'); return; }
-    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ roomId, config: cfg }));
-    connectFirebase(roomId, cfg, true);
+    if (!parsed) { alert('無法辨識 Firebase Config，請確認貼上的內容包含 apiKey 與 projectId。'); return; }
+    document.getElementById('syncRoomId').value = roomId;
+    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ roomId, config: parsed.config }));
+    connectFirebase(roomId, parsed.config);
     closeModal('settingsModal');
-    showToast('已啟動雲端同步！請在另一台裝置輸入相同暗號與設定');
+    showToast('已連線雲端！正在自動比對並載入最新資料...');
   };
 
   document.getElementById('btnForcePushCloud').onclick = () => {
     if (!db || !currentRoomId) { alert('請先連線雲端同步再上傳！'); return; }
+    if (!confirm('確定要用目前這台裝置的畫面資料「強制覆蓋」雲端嗎？')) return;
+    state.isSeed = false;
     state.updatedAt = Date.now();
     pushStateToCloud();
-    showToast('已將本機最新資料強制同步至雲端');
+    showToast('已將本機最新資料強制覆蓋至雲端');
   };
 
   document.getElementById('btnDisconnectCloud').onclick = () => {
@@ -1567,12 +1664,47 @@
     showToast('已中斷雲端連線（本機資料仍保留）', false);
   };
 
+  // Load & Restore Cloud Daily Snapshots
+  let loadedBackupsMap = {};
+  document.getElementById('btnLoadCloudBackups').onclick = () => {
+    if (!db || !currentRoomId) { alert('請先連線雲端同步才能查詢雲端歷史備份！'); return; }
+    const sel = document.getElementById('cloudBackupSelect');
+    const restoreBtn = document.getElementById('btnRestoreCloudBackup');
+    db.collection('mypace_rooms').doc(currentRoomId).collection('backups').orderBy('date', 'desc').limit(14).get().then(snap => {
+      if (snap.empty) { alert('目前雲端還沒有歷史備份紀錄（從今天起每次修改都會自動保留每日快照）。'); return; }
+      loadedBackupsMap = {};
+      sel.innerHTML = '';
+      snap.forEach(doc => {
+        const data = doc.data();
+        loadedBackupsMap[doc.id] = data;
+        const opt = document.createElement('option');
+        opt.value = doc.id;
+        opt.textContent = `${data.date}（共 ${data.taskCount ?? '?'} 筆任務）`;
+        sel.appendChild(opt);
+      });
+      sel.style.display = 'inline-block';
+      restoreBtn.style.display = 'inline-block';
+    }).catch(() => alert('讀取歷史備份失敗，請確認網路連線。'));
+  };
+
+  document.getElementById('btnRestoreCloudBackup').onclick = () => {
+    const key = document.getElementById('cloudBackupSelect').value;
+    const target = loadedBackupsMap[key];
+    if (!target || !target.payload) return;
+    if (!confirm(`確定要將資料還原成「${target.date}」的備份快照嗎？`)) return;
+    state = normalizeState(JSON.parse(target.payload));
+    closeModal('settingsModal');
+    saveState();
+    showToast(`已成功還原 ${target.date} 的雲端備份！`);
+  };
+
   document.getElementById('btnSaveSettings').onclick = () => {
     state.settings.dailyCapacityMin = Math.max(30, Number(document.getElementById('setDailyCap').value) || 240);
     state.settings.bufferPercent = Math.max(0, Math.min(70, Number(document.getElementById('setBufferPct').value) || 30));
     closeModal('settingsModal'); saveState(); showToast('已更新每日負荷設定');
   };
   document.getElementById('btnExportJson').onclick = () => {
+    const TODAY = getTodayISO();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
     a.download = `my-pace-backup-${TODAY}.json`; a.click();
@@ -1604,11 +1736,11 @@
 
   document.getElementById('prevWeek').onclick = () => { currentWeekMonday = addDays(currentWeekMonday, -7); renderWeekView(); };
   document.getElementById('nextWeek').onclick = () => { currentWeekMonday = addDays(currentWeekMonday, 7); renderWeekView(); };
-  document.getElementById('thisWeek').onclick = () => { currentWeekMonday = THIS_MONDAY; renderWeekView(); };
+  document.getElementById('thisWeek').onclick = () => { currentWeekMonday = getMonday(getTodayISO()); renderWeekView(); };
   document.getElementById('prevMonth').onclick = () => { currentCalMonth--; if (currentCalMonth < 0) { currentCalMonth = 11; currentCalYear--; } renderCalendarView(); };
   document.getElementById('nextMonth').onclick = () => { currentCalMonth++; if (currentCalMonth > 11) { currentCalMonth = 0; currentCalYear++; } renderCalendarView(); };
 
-  document.getElementById('btnNewTask').onclick = () => openTaskModal(null, TODAY);
+  document.getElementById('btnNewTask').onclick = () => openTaskModal(null, getTodayISO());
   document.getElementById('btnAddOnCalDate').onclick = () => openTaskModal(null, selectedCalDate);
   document.getElementById('btnAddEventOnCalDate').onclick = () => openEventModal(null, selectedCalDate);
   document.getElementById('btnTopNewEvent').onclick = () => openEventModal(null, selectedCalDate);
